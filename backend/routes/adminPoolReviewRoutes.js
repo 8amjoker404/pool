@@ -133,15 +133,7 @@ router.post("/:id/approve", async (req, res) => {
     const effectiveEndTime = endTime !== undefined ? endTime : pool.end_time;
 
     if (effectiveLockTime && !effectiveStartTime) {
-      return res.status(400).json({ message: "start_time must be set before lock_time" });
-    }
-
-    if (
-      effectiveLockTime &&
-      effectiveStartTime &&
-      new Date(effectiveLockTime) <= new Date(effectiveStartTime)
-    ) {
-      return res.status(400).json({ message: "lock_time must be after start_time" });
+      return res.status(400).json({ message: "start_time is required when lock_time is set" });
     }
 
     if (effectiveEndTime && !effectiveLockTime) {
@@ -154,6 +146,14 @@ router.post("/:id/approve", async (req, res) => {
       new Date(effectiveEndTime) <= new Date(effectiveLockTime)
     ) {
       return res.status(400).json({ message: "end_time must be after lock_time" });
+    }
+
+    if (
+      effectiveEndTime &&
+      effectiveStartTime &&
+      new Date(effectiveEndTime) <= new Date(effectiveStartTime)
+    ) {
+      return res.status(400).json({ message: "end_time must be after start_time" });
     }
 
     const fields = [

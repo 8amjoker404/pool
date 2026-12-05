@@ -752,3 +752,66 @@
     min-height: 38px;
   }
 }
+
+.pageHeader { align-items: center; }
+.title { color: #1d352a; font-size: clamp(1.75rem, 3vw, 2.35rem); letter-spacing: -.05em; }
+.subtitle { color: #74827b; line-height: 1.55; }
+.headerAction { min-height: 42px; padding: 0 15px; display: inline-flex; align-items: center; justify-content: center; gap: 7px; border-radius: 9px; background: #18785c; color: white; font-size: .8rem; font-weight: 750; text-decoration: none; white-space: nowrap; }
+.headerAction:hover { background: #125f48; }
+.headerAction span { font-size: 1.15rem; line-height: 1; }
+.listCard { border-radius: 13px; border-color: #e4ebe6; box-shadow: 0 5px 18px rgba(25,62,45,.035); }
+.tableTabs { min-height: 62px; padding: 8px 12px; display: flex; gap: 5px; overflow-x: auto; background: #fff; border-bottom: 1px solid #e9efeb; scrollbar-width: thin; }
+.tableTab { min-height: 42px; padding: 0 12px; display: inline-flex; flex: 0 0 auto; align-items: center; justify-content: center; gap: 8px; border-radius: 8px; color: #748179; font-size: .76rem; font-weight: 700; }
+.tableTab:hover { background: #f5f8f6; color: #365347; }
+.tableTabActive { background: #eaf5ee; color: #216f50; }
+.tabCount { min-width: 20px; height: 20px; padding: 0 5px; display: inline-grid; place-items: center; border-radius: 6px; background: rgba(45,111,78,.08); color: inherit; font-size: .66rem; font-weight: 800; }
+.adminTableWrap { max-height: calc(100vh - 255px); min-height: 280px; overflow: auto; background: #fff; }
+.adminPoolTable { min-width: 1260px; color: #35483d; }
+.adminPoolTable th { position: sticky; top: 0; z-index: 3; padding: 12px 13px; border: 0; border-bottom: 1px solid #e4ebe6; background: #f7f9f7; color: #7d8982; text-align: left; font-size: .64rem; letter-spacing: .09em; text-transform: uppercase; }
+.adminPoolTable td { min-width: 100px; padding: 14px 13px; border: 0; border-bottom: 1px solid #edf1ee; vertical-align: middle; font-size: .76rem; line-height: 1.45; }
+.adminPoolTable tbody tr:hover { background: #fbfdfb; }
+.poolTitleCell { position: sticky; left: 0; z-index: 2; min-width: 205px !important; width: 205px; background: #fff; }
+.adminPoolTable tbody tr:hover .poolTitleCell { background: #fbfdfb; }
+.adminPoolTable thead th:first-child { position: sticky; left: 0; z-index: 4; }
+.poolTitleCell strong,.cellPrimary { display: block; color: #293f33; font-size: .78rem; font-weight: 750; }
+.cellSubtext { display: block; margin-top: 4px; color: #89958e; font-size: .68rem; line-height: 1.4; }
+.tableStatus { width: fit-content; margin: 0; padding: 5px 8px; border: 0; border-radius: 6px; background: #f0f3f1; color: #63736b; font-size: .66rem; font-weight: 750; text-transform: capitalize; white-space: nowrap; }
+.statusOpen { background: #e8f4ec; color: #247451; }
+.statusLocked { background: #fff2df; color: #996923; }
+.statusCancelled { background: #fbefed; color: #a14940; }
+.statusCompleted { background: #edf3f0; color: #4d6d5d; }
+.operationsCell { min-width: 240px !important; }
+.winnerSelectField { margin: 0 0 8px; color: #62736a; font-size: .67rem; }
+.winnerSelectField select { min-height: 36px; border-color: #dce7e0; border-radius: 7px; color: #344a3e; font-size: .72rem; }
+.startPoolButton,.settlePoolButton,.lockTableButton,.cancelTableButton { width: 100%; min-height: 35px; margin: 0 0 7px; padding: 0 10px; border: 1px solid transparent; border-radius: 7px; color: #fff; font-size: .7rem; font-weight: 750; cursor: pointer; }
+.startPoolButton { background: #18785c; }
+.startPoolButton:hover:not(:disabled) { background: #125f48; }
+.settlePoolButton { background: #315f85; }
+.settlePoolButton:hover:not(:disabled) { background: #244c6d; }
+.lockTableButton { background: #eaf3ec; border-color: #dce9df; color: #426b50; }
+.lockTableButton:hover:not(:disabled) { background: #dcebe0; }
+.cancelTableButton { background: transparent; border-color: #f0deda; color: #a45449; }
+.cancelTableButton:hover:not(:disabled) { background: #fff5f3; }
+.startPoolButton:disabled,.settlePoolButton:disabled,.lockTableButton:disabled,.cancelTableButton:disabled { cursor: wait; opacity: .58; }
+.recordedWinner { margin-bottom: 9px; padding: 8px 9px; border: 1px solid #e2ebe5; border-radius: 7px; background: #f8fbf9; }
+.recordedWinner span { display: block; color: #849188; font-size: .62rem; }
+.recordedWinner strong { display: block; margin-top: 3px; color: #315441; font-size: .74rem; }
+.tableEmpty { padding: 58px 24px !important; color: #7b8981; font-size: .84rem; }
+
+@media (max-width: 760px) {
+  .pageHeader { align-items: flex-start; flex-direction: column; }
+  .adminTableWrap { max-height: none; }
+  .tableTabs { margin: 0; }
+}
+
+.samplePanel { margin: 0 0 20px; padding: 14px; display: flex; align-items: center; justify-content: space-between; gap: 14px; border: 1px solid #e4eee7; border-radius: 10px; background: #f7faf8; }
+.sampleIntro { min-width: 150px; display: flex; flex-direction: column; gap: 4px; }
+.sampleIntro strong { color: #304a3b; font-size: .78rem; }
+.sampleIntro span { color: #839088; font-size: .68rem; line-height: 1.4; }
+.sampleButtons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 7px; }
+.sampleButton { min-height: 32px; padding: 0 10px; border: 1px solid #d9e8de; border-radius: 7px; background: #fff; color: #387257; font: inherit; font-size: .68rem; font-weight: 700; cursor: pointer; }
+.sampleButton:hover { border-color: #9fcab0; background: #eef7f1; }
+@media (max-width: 760px) {
+  .samplePanel { align-items: stretch; flex-direction: column; }
+  .sampleButtons { justify-content: flex-start; }
+}

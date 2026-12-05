@@ -139,6 +139,14 @@ async function advanceEndedPools(connection = db) {
 
   await connection.execute(
     `UPDATE pools
+     SET status = 'locked'
+     WHERE lock_time IS NOT NULL
+       AND lock_time <= NOW()
+       AND status = 'open'`
+  );
+
+  await connection.execute(
+    `UPDATE pools
      SET status = 'awaiting_result'
      WHERE end_time IS NOT NULL
        AND end_time <= NOW()
@@ -381,11 +389,7 @@ function buildPoolUpdateFields(payload, existingPool) {
         : null;
 
   if (effectiveLockTime && !effectiveStartTime) {
-    throw new Error("start_time must be set before lock_time");
-  }
-
-  if (effectiveLockTime && effectiveStartTime && effectiveLockTime <= effectiveStartTime) {
-    throw new Error("lock_time must be after start_time");
+    throw new Error("start_time is required when lock_time is set");
   }
 
   if (effectiveEndTime && !effectiveLockTime) {
@@ -394,6 +398,10 @@ function buildPoolUpdateFields(payload, existingPool) {
 
   if (effectiveEndTime && effectiveLockTime && effectiveEndTime <= effectiveLockTime) {
     throw new Error("end_time must be after lock_time");
+  }
+
+  if (effectiveEndTime && effectiveStartTime && effectiveEndTime <= effectiveStartTime) {
+    throw new Error("end_time must be after start_time");
   }
 
   if (payload.status !== undefined) {

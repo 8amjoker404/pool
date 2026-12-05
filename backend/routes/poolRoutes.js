@@ -129,7 +129,12 @@ router.post("/:id/join", authenticateToken, async (req, res) => {
 
     const now = new Date();
 
-    if (pool.start_time && now < new Date(pool.start_time)) {
+    const entryWindowOpensBeforeEvent =
+      pool.start_time &&
+      pool.lock_time &&
+      new Date(pool.lock_time) < new Date(pool.start_time);
+
+    if (pool.start_time && now < new Date(pool.start_time) && !entryWindowOpensBeforeEvent) {
       await connection.rollback();
       return res.status(400).json({ message: "Pool has not started yet" });
     }

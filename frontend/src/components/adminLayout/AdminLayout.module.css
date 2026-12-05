@@ -78,7 +78,7 @@
 
 .mobileOverlay { display: none; }
 
-@media (max-width: 900px) {
+@media (max-width: 1080px) {
   .app,.appCollapsed { display: block; min-height: 100vh; }
   .sidebar,.topbar { display: none; }
   .mobileTopbar { position: sticky; top: 0; z-index: 25; height: 62px; padding: 0 15px; display: flex; align-items: center; justify-content: space-between; gap: 12px; background: rgba(255,255,255,.94); border-bottom: 1px solid var(--admin-line); backdrop-filter: blur(14px); }

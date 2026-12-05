@@ -6,7 +6,7 @@ import {
   rejectPoolSubmission,
   updateCreationFee,
 } from '../../../api/adminPoolReviewApi'
-import { formatCurrencyAmount } from '../../../utils/currency'
+import { formatCurrencyAmount, formatCurrencyNumber } from '../../../utils/currency'
 import styles from './AdminPoolSubmissions.module.css'
 
 function splitDateTime(value) {
@@ -29,6 +29,13 @@ function formatStatus(value) {
     .join(' ')
 }
 
+function normalizeFeeSettings(settings) {
+  return settings.map((setting) => ({
+    ...setting,
+    amount: formatCurrencyNumber(setting.amount, setting.currency_code, setting.decimal_places),
+  }))
+}
+
 export default function AdminPoolSubmissions() {
   const [feeSettings, setFeeSettings] = useState([])
   const [submissions, setSubmissions] = useState([])
@@ -43,7 +50,7 @@ export default function AdminPoolSubmissions() {
       fetchAdminPoolReviews(),
     ])
 
-    setFeeSettings(nextFees)
+    setFeeSettings(normalizeFeeSettings(nextFees))
     setSubmissions(nextSubmissions)
     setDrafts((current) => {
       const next = { ...current }
@@ -100,7 +107,7 @@ export default function AdminPoolSubmissions() {
 
     try {
       const res = await updateCreationFee(currencyId, amount)
-      setFeeSettings(res.fee_settings || [])
+      setFeeSettings(normalizeFeeSettings(res.fee_settings || []))
       setMessage('Creation fees updated.')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not update creation fee.')
@@ -178,7 +185,7 @@ export default function AdminPoolSubmissions() {
               <input
                 type="number"
                 min="0"
-                step="0.01"
+                step={setting.currency_code === 'CRYPTO' ? '0.00000001' : '0.01'}
                 value={setting.amount}
                 onChange={(event) =>
                   setFeeSettings((current) =>
@@ -277,7 +284,7 @@ export default function AdminPoolSubmissions() {
                   </label>
 
                   <label className={styles.field}>
-                    <span>Start date</span>
+                    <span>Event date</span>
                     <input
                       type="date"
                       value={draft.start_date || ''}
@@ -294,7 +301,7 @@ export default function AdminPoolSubmissions() {
                   </label>
 
                   <label className={styles.field}>
-                    <span>Start time</span>
+                    <span>Event start</span>
                     <input
                       type="time"
                       value={draft.start_time || ''}
@@ -311,7 +318,7 @@ export default function AdminPoolSubmissions() {
                   </label>
 
                   <label className={styles.field}>
-                    <span>Lock date</span>
+                    <span>Entry lock date</span>
                     <input
                       type="date"
                       value={draft.lock_date || ''}
@@ -328,7 +335,7 @@ export default function AdminPoolSubmissions() {
                   </label>
 
                   <label className={styles.field}>
-                    <span>Lock time</span>
+                    <span>Entry lock time</span>
                     <input
                       type="time"
                       value={draft.lock_time || ''}

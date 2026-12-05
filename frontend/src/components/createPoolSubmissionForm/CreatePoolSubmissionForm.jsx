@@ -184,7 +184,7 @@ export default function CreatePoolSubmissionForm({
 
       <div className={styles.desktopSchedule}>
         <label className={styles.field}>
-          <span className={styles.label}>Start date</span>
+          <span className={styles.label}>Event date</span>
           <input
             className={styles.control}
             type="date"
@@ -193,7 +193,7 @@ export default function CreatePoolSubmissionForm({
           />
         </label>
         <label className={styles.field}>
-          <span className={styles.label}>Lock date</span>
+          <span className={styles.label}>Entry lock date</span>
           <input
             className={styles.control}
             type="date"
@@ -202,7 +202,7 @@ export default function CreatePoolSubmissionForm({
           />
         </label>
         <label className={styles.field}>
-          <span className={styles.label}>End date</span>
+          <span className={styles.label}>Event end date</span>
           <input
             className={styles.control}
             type="date"
@@ -211,7 +211,7 @@ export default function CreatePoolSubmissionForm({
           />
         </label>
         <label className={styles.field}>
-          <span className={styles.label}>Start time</span>
+          <span className={styles.label}>Event start</span>
           <input
             className={styles.control}
             type="time"
@@ -220,7 +220,7 @@ export default function CreatePoolSubmissionForm({
           />
         </label>
         <label className={styles.field}>
-          <span className={styles.label}>Lock time</span>
+          <span className={styles.label}>Entry lock time</span>
           <input
             className={styles.control}
             type="time"
@@ -229,7 +229,7 @@ export default function CreatePoolSubmissionForm({
           />
         </label>
         <label className={styles.field}>
-          <span className={styles.label}>End time</span>
+          <span className={styles.label}>Event end time</span>
           <input
             className={styles.control}
             type="time"

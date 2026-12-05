@@ -117,11 +117,7 @@ router.post("/", async (req, res) => {
     }
 
     if (lockTime && !startTime) {
-      return res.status(400).json({ message: "start_time must be set before lock_time" });
-    }
-
-    if (lockTime && startTime && lockTime <= startTime) {
-      return res.status(400).json({ message: "lock_time must be after start_time" });
+      return res.status(400).json({ message: "start_time is required when lock_time is set" });
     }
 
     if (endTime && !lockTime) {
@@ -130,6 +126,10 @@ router.post("/", async (req, res) => {
 
     if (endTime && lockTime && endTime <= lockTime) {
       return res.status(400).json({ message: "end_time must be after lock_time" });
+    }
+
+    if (endTime && startTime && endTime <= startTime) {
+      return res.status(400).json({ message: "end_time must be after start_time" });
     }
 
     if (optionsPayload.length < 2) {

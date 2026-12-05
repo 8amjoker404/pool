@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import {
   cancelAdminPool,
   createAdminPool,
@@ -54,17 +55,40 @@ const CURRENCIES = [
   { id: 3, label: 'CRYPTO' },
 ]
 
-const EXISTING_POOL_TABS = [
-  { id: 'ongoing', label: 'Ongoing Pools' },
-  { id: 'pending', label: 'Pending Pools' },
-  { id: 'upcoming', label: 'Upcoming Pools' },
-  { id: 'cancelled', label: 'Cancelled Pools' },
+const TEST_POOL_TEMPLATES = [
+  {
+    id: 'match-winner', label: 'Match winner', title: 'Test Pool #001 — Nigeria vs Ghana Match Winner',
+    category: 'soccer', date: '2026-12-12', start: '17:00', lock: '16:45',
+    description: 'Predict the winner of this international football matchup. Select Nigeria to win, Ghana to win, or a draw. Submit your prediction before the pool locks. Winners share the eligible prize pool according to the published payout rules.',
+    options: ['Nigeria wins', 'Ghana wins', 'Draw'],
+  },
+  {
+    id: 'total-goals', label: 'Total goals', title: 'Test Pool #002 — Nigeria vs Ghana Total Goals',
+    category: 'soccer', date: '2026-12-12', start: '17:00', lock: '16:45',
+    description: 'Test a pre-match total-goals market. Choose whether the match has more or fewer than 2.5 goals, or is abandoned with no result.',
+    options: ['Over 2.5 goals', 'Under 2.5 goals', 'Match abandoned'],
+  },
+  {
+    id: 'first-goal', label: 'First goal', title: 'Test Pool #003 — First Goal Scorer Team',
+    category: 'soccer', date: '2026-12-12', start: '17:00', lock: '16:45',
+    description: 'Test a first-goal market for the Nigeria versus Ghana match.',
+    options: ['Nigeria scores first', 'Ghana scores first', 'No goal scored'],
+  },
+  {
+    id: 'reality-show', label: 'Reality show', title: 'Test Pool #004 — Reality Show Winner',
+    category: 'reality show', date: '2026-12-13', start: '20:00', lock: '19:45',
+    description: 'Test a reality-show winner pool. Pick the contestant who will win the finale before voting locks.',
+    options: ['Contestant A', 'Contestant B', 'Contestant C', 'Wildcard contestant'],
+  },
 ]
 
-const EDITABLE_POOL_STATUSES = [
-  { value: 'pending', label: 'Pending' },
-  { value: 'open', label: 'Open' },
-  { value: 'locked', label: 'Locked' },
+const EXISTING_POOL_TABS = [
+  { id: 'open', label: 'Open pools' },
+  { id: 'pending', label: 'Pending Pools' },
+  { id: 'upcoming', label: 'Upcoming Pools' },
+  { id: 'results', label: 'Needs result' },
+  { id: 'settled', label: 'Settled' },
+  { id: 'cancelled', label: 'Cancelled Pools' },
 ]
 
 function combineDateTime(date, time) {
@@ -161,13 +185,15 @@ function formatAdminDate(value) {
 
 function getPoolTab(pool) {
   if (pool.status === 'cancelled') return 'cancelled'
+  if (pool.status === 'settled') return 'settled'
+  if (['locked', 'awaiting_result'].includes(pool.status)) return 'results'
   if (pool.status === 'pending') return 'pending'
 
   if (pool.start_time && new Date(pool.start_time) > new Date()) {
     return 'upcoming'
   }
 
-  return 'ongoing'
+  return 'open'
 }
 
 function getPoolUserId(pool) {
@@ -176,6 +202,31 @@ function getPoolUserId(pool) {
 
 function getPoolUserName(pool) {
   return pool.created_by_name || pool.user_name || pool.creator_name || 'Admin'
+}
+
+function createSampleForm(template, categories) {
+  const category = categories.find((item) => {
+    const name = String(item.name || '').trim().toLowerCase()
+    return template.category === 'soccer'
+      ? name === 'soccer' || name === 'football'
+      : name === template.category
+  })
+
+  return {
+    ...INITIAL_FORM,
+    title: template.title,
+    description: template.description,
+    category_id: String(category?.id || categories.find((item) => item.is_active)?.id || ''),
+    currency_id: '2',
+    min_stake: '1000',
+    platform_fee_percent: '5',
+    start_date: template.date,
+    start_time: template.start,
+    lock_date: template.date,
+    lock_time: template.lock,
+    status: 'open',
+    options: template.options.map((value, index) => ({ id: `sample-${template.id}-${index}`, value })),
+  }
 }
 
 function getStatusClassName(status) {
@@ -353,7 +404,7 @@ export default function AdminPools({ view = 'create' }) {
   const [success, setSuccess] = useState('')
   const [loading, setLoading] = useState(false)
   const [creating, setCreating] = useState(false)
-  const [activeExistingTab, setActiveExistingTab] = useState('ongoing')
+  const [activeExistingTab, setActiveExistingTab] = useState('open')
 
   async function loadPools() {
     setLoading(true)
@@ -387,9 +438,8 @@ export default function AdminPools({ view = 'create' }) {
     loadCategories()
   }, [])
 
-  const startTimestamp = combineDateTime(form.start_date, form.start_time)
-  const lockTimestamp = combineDateTime(form.lock_date, form.lock_time)
   const visibleExistingPools = pools.filter((pool) => getPoolTab(pool) === activeExistingTab)
+  const currencyIsCrypto = form.currency_id === '3'
 
   const handleCreatePool = async (event) => {
     event.preventDefault()
@@ -405,12 +455,7 @@ export default function AdminPools({ view = 'create' }) {
       }
 
       if (!payload.start_time && payload.lock_time) {
-        setError('Set a start time before adding a lock time.')
-        return
-      }
-
-      if (payload.lock_time && new Date(payload.lock_time).getTime() < new Date(payload.start_time).getTime()) {
-        setError('Lock time cannot be earlier than start time.')
+        setError('Set the event start when adding an entry lock time.')
         return
       }
 
@@ -429,9 +474,10 @@ export default function AdminPools({ view = 'create' }) {
     }
   }
 
-  const runPoolAction = async (action, successMessage) => {
+  const runPoolAction = async (poolId, action, successMessage) => {
     setError('')
     setSuccess('')
+    setUpdatingStatusIds((current) => ({ ...current, [poolId]: true }))
 
     try {
       await action()
@@ -439,6 +485,12 @@ export default function AdminPools({ view = 'create' }) {
       setSuccess(successMessage)
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Pool action failed.')
+    } finally {
+      setUpdatingStatusIds((current) => {
+        const next = { ...current }
+        delete next[poolId]
+        return next
+      })
     }
   }
 
@@ -450,7 +502,7 @@ export default function AdminPools({ view = 'create' }) {
     try {
       await updateAdminPool(poolId, { status })
       await loadPools()
-      setSuccess('Pool status updated.')
+      setSuccess(status === 'open' ? 'Pool started and is now open to entries.' : 'Pool status updated.')
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Could not update pool status.')
     } finally {
@@ -477,14 +529,19 @@ export default function AdminPools({ view = 'create' }) {
         <div>
           <p className={styles.eyebrow}>Pool Management</p>
           <h2 className={styles.title}>
-            {showCreate && !showExisting ? 'Create a new pool' : 'List of pools'}
+            {showCreate && !showExisting ? 'Create a new pool' : 'Pool operations'}
           </h2>
           <p className={styles.subtitle}>
             {showCreate && !showExisting
               ? 'Set up a new pool with options, timing, and category details.'
-              : 'Review pool activity, update schedules, and manage outcomes from one place.'}
+              : 'Start pools, close entries, record winners, and settle payouts from one workspace.'}
           </p>
         </div>
+        {showExisting ? (
+          <Link className={styles.headerAction} to="/admin/pools/create">
+            <span aria-hidden="true">＋</span> Create pool
+          </Link>
+        ) : null}
       </div>
 
       <div className={`${styles.layout} ${!showCreate || !showExisting ? styles.layoutSingle : ''}`}>
@@ -493,6 +550,29 @@ export default function AdminPools({ view = 'create' }) {
           <div className={styles.cardHeader}>
             <h3>Create pool</h3>
             <span>New entry</span>
+          </div>
+
+          <div className={styles.samplePanel}>
+            <div className={styles.sampleIntro}>
+              <strong>Testing shortcuts</strong>
+              <span>Load one of four editable test pool templates.</span>
+            </div>
+            <div className={styles.sampleButtons}>
+              {TEST_POOL_TEMPLATES.map((template) => (
+                <button
+                  className={styles.sampleButton}
+                  key={template.id}
+                  type="button"
+                  onClick={() => {
+                    setForm(createSampleForm(template, categories))
+                    setError('')
+                    setSuccess('Sample pool loaded. Review the details, then create it.')
+                  }}
+                >
+                  {template.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <div className={styles.grid}>
@@ -556,7 +636,7 @@ export default function AdminPools({ view = 'create' }) {
                 onChange={(event) => setForm({ ...form, min_stake: event.target.value })}
                 type="number"
                 min="0"
-                step="0.01"
+                step={currencyIsCrypto ? '0.00000001' : '0.01'}
               />
             </label>
 
@@ -587,8 +667,8 @@ export default function AdminPools({ view = 'create' }) {
             <div className={styles.field}>
               <PoolDateTimePicker
                 dateValue={form.start_date}
-                hint="Choose the date, hour, and minute users can start."
-                label="Start time"
+                hint="Scheduled match or event start time."
+                label="Event start"
                 onDateChange={(value) => setForm({ ...form, start_date: value })}
                 onTimeChange={(value) => setForm({ ...form, start_time: value })}
                 timeValue={form.start_time}
@@ -598,9 +678,8 @@ export default function AdminPools({ view = 'create' }) {
             <div className={styles.field}>
               <PoolDateTimePicker
                 dateValue={form.lock_date}
-                hint="Lock time must be the same as or later than the start time."
+                hint="Entries stop at this time, usually before the event starts."
                 label="Lock time"
-                minDate={form.start_date}
                 onDateChange={(value) => setForm({ ...form, lock_date: value })}
                 onTimeChange={(value) => setForm({ ...form, lock_time: value })}
                 timeValue={form.lock_time}
@@ -608,10 +687,6 @@ export default function AdminPools({ view = 'create' }) {
             </div>
 
           </div>
-
-          {startTimestamp && lockTimestamp && new Date(lockTimestamp) < new Date(startTimestamp) ? (
-            <p className={styles.inlineError}>Lock time cannot be earlier than start time.</p>
-          ) : null}
 
           <div className={styles.optionsCard}>
             <div className={styles.cardHeader}>
@@ -691,6 +766,9 @@ export default function AdminPools({ view = 'create' }) {
                 onClick={() => setActiveExistingTab(tab.id)}
               >
                 {tab.label}
+                <span className={styles.tabCount}>
+                  {pools.filter((pool) => getPoolTab(pool) === tab.id).length}
+                </span>
               </button>
             ))}
           </div>
@@ -699,35 +777,33 @@ export default function AdminPools({ view = 'create' }) {
             <table className={styles.adminPoolTable}>
               <thead>
                 <tr>
-                  <th>User ID</th>
-                  <th>User Name</th>
-                  <th>Pool Title</th>
-                  <th>Category</th>
-                  <th>Country</th>
-                  <th>Start &amp; End Date</th>
-                  <th>Minimum Stake</th>
-                  <th>Total Wagered &amp; Entries</th>
-                  <th>Winner Payout Pool</th>
-                  <th>Platform Fee</th>
-                  <th>Pool Status</th>
+                  <th>Pool</th>
+                  <th>Created by</th>
+                  <th>Schedule</th>
+                  <th>Min stake</th>
+                  <th>Pool activity</th>
+                  <th>Settlement</th>
+                  <th>Status</th>
+                  <th>Operations</th>
                 </tr>
               </thead>
               <tbody>
                 {loading ? (
                   <tr>
-                    <td colSpan="11" className={styles.tableEmpty}>Loading pools...</td>
+                    <td colSpan="8" className={styles.tableEmpty}>Loading pools...</td>
                   </tr>
                 ) : null}
                 {!loading && visibleExistingPools.length === 0 ? (
                   <tr>
-                    <td colSpan="11" className={styles.tableEmpty}>No pools found for this view.</td>
+                    <td colSpan="8" className={styles.tableEmpty}>No pools found for this view.</td>
                   </tr>
                 ) : null}
                 {!loading && visibleExistingPools.map((pool) => {
                   const totalWagered = Number(pool.total_pool_amount || 0)
                   const platformFeePercent = Number(pool.platform_fee_percent || 0)
                   const selectedWinningOptionId = Number(winningOptionIds[pool.id] || pool.winning_option_id || 0)
-                  const selectedWinningOption = pool.options.find(
+                  const options = pool.options || []
+                  const selectedWinningOption = options.find(
                     (option) => Number(option.id) === selectedWinningOptionId,
                   )
                   const totalWinningStake = Number(selectedWinningOption?.total_staked || 0)
@@ -738,152 +814,101 @@ export default function AdminPools({ view = 'create' }) {
                   const winnerPayoutPool = selectedWinningOption
                     ? totalWinningStake + Math.max(totalLosingStake - platformFee, 0)
                     : 0
-                  const canEditSimpleStatus = !['awaiting_result', 'settled', 'cancelled'].includes(pool.status)
                   const canSetWinner = ['locked', 'awaiting_result'].includes(pool.status)
-                  const canSettlePool = pool.status === 'awaiting_result'
-                  const canLockPool = ['pending', 'open'].includes(pool.status)
                   const canCancelPool = !['settled', 'cancelled'].includes(pool.status)
+                  const isBusy = Boolean(updatingStatusIds[pool.id])
 
                   return (
                     <tr key={pool.id}>
-                      <td>{getPoolUserId(pool)}</td>
-                      <td>{getPoolUserName(pool)}</td>
                       <td className={styles.poolTitleCell}>
                         <strong>{pool.title}</strong>
-                        {canSetWinner ? (
-                          <label className={styles.winnerSelectField}>
-                            <span>Winner option</span>
-                            <select
-                              value={String(winningOptionIds[pool.id] || pool.winning_option_id || '')}
-                              onChange={(event) =>
-                                setWinningOptionIds((current) => ({
-                                  ...current,
-                                  [pool.id]: event.target.value,
-                                }))
-                              }
-                            >
-                              <option value="">Select pool option</option>
-                              {pool.options.map((option) => (
-                                <option key={option.id} value={option.id}>
-                                  {option.option_label}
-                                  {' - staked '}
-                                  {formatCurrencyAmount(option.total_staked, pool.currency_code, pool.currency_decimal_places)}
-                                </option>
-                              ))}
-                            </select>
-                          </label>
-                        ) : null}
-                        <div className={styles.tableActions}>
-                          {canSetWinner ? (
-                            <button
-                              className={styles.votedButton}
-                              disabled={!selectedWinningOptionId}
-                              type="button"
-                              onClick={() =>
-                                runPoolAction(
-                                  async () => {
-                                    await setAdminPoolResult(pool.id, selectedWinningOptionId)
-                                    await settleAdminPool(pool.id)
-                                  },
-                                  'Pool winner set and pool settled.',
-                                )
-                              }
-                            >
-                              Set Winner
-                            </button>
-                          ) : null}
-                          {canSettlePool ? (
-                            <button
-                              className={styles.endPoolButton}
-                              type="button"
-                              onClick={() =>
-                                runPoolAction(() => settleAdminPool(pool.id), 'Pool settled successfully.')
-                              }
-                            >
-                              End Pool
-                            </button>
-                          ) : null}
-                          {canLockPool ? (
-                            <button
-                              className={styles.lockTableButton}
-                              type="button"
-                              onClick={() => runPoolAction(() => lockAdminPool(pool.id), 'Pool locked.')}
-                            >
-                              Lock
-                            </button>
-                          ) : null}
-                          {canCancelPool ? (
-                            <button
-                              className={styles.cancelTableButton}
-                              type="button"
-                              onClick={() =>
-                                runPoolAction(() => cancelAdminPool(pool.id), 'Pool cancelled and refunded.')
-                              }
-                            >
-                              Cancel
-                            </button>
-                          ) : null}
-                        </div>
+                        <span className={styles.cellSubtext}>{pool.category_name || pool.category_type || 'Uncategorized'} · {pool.currency_code || 'Currency'}</span>
                       </td>
-                      <td>{pool.category_name || pool.category_type || 'Uncategorized'}</td>
-                      <td>{pool.country || pool.country_name || 'Nigeria'}</td>
                       <td>
-                        <span className={styles.dateStack}>{formatAdminDate(pool.start_time)}</span>
-                        <span className={styles.dateStack}>{formatAdminDate(pool.end_time || pool.lock_time)}</span>
+                        <strong className={styles.cellPrimary}>{getPoolUserName(pool)}</strong>
+                        <span className={styles.cellSubtext}>ID {getPoolUserId(pool)}</span>
                       </td>
-                      <td>{formatCurrencyAmount(pool.min_stake, pool.currency_code, pool.currency_decimal_places)}</td>
                       <td>
-                        <span className={styles.dateStack}>
-                          {formatCurrencyAmount(totalWagered, pool.currency_code, pool.currency_decimal_places)}
-                        </span>
-                        <span className={styles.dateStack}>{pool.total_pool_entries || 0} Entries</span>
+                        <span className={styles.cellPrimary}>{formatAdminDate(pool.start_time)}</span>
+                        <span className={styles.cellSubtext}>Locks {formatAdminDate(pool.lock_time)}</span>
                       </td>
-                      <td className={styles.boldMoney}>
+                      <td>
+                        <strong className={styles.cellPrimary}>{formatCurrencyAmount(pool.min_stake, pool.currency_code, pool.currency_decimal_places)}</strong>
+                      </td>
+                      <td>
+                        <strong className={styles.cellPrimary}>{formatCurrencyAmount(totalWagered, pool.currency_code, pool.currency_decimal_places)}</strong>
+                        <span className={styles.cellSubtext}>{Number(pool.total_pool_entries || 0).toLocaleString()} entries</span>
+                      </td>
+                      <td>
                         {selectedWinningOption ? (
                           <>
-                            <span className={styles.dateStack}>
-                              {formatCurrencyAmount(winnerPayoutPool, pool.currency_code, pool.currency_decimal_places)}
-                            </span>
-                            <span className={styles.dateStack}>
-                              Winners staked {formatCurrencyAmount(totalWinningStake, pool.currency_code, pool.currency_decimal_places)}
-                            </span>
+                            <strong className={styles.cellPrimary}>{formatCurrencyAmount(winnerPayoutPool, pool.currency_code, pool.currency_decimal_places)}</strong>
+                            <span className={styles.cellSubtext}>Fee {formatCurrencyAmount(platformFee, pool.currency_code, pool.currency_decimal_places)} · {platformFeePercent}%</span>
                           </>
-                        ) : (
-                          <span className={styles.dateStack}>Set winner first</span>
-                        )}
-                      </td>
-                      <td className={styles.boldMoney}>
-                        {selectedWinningOption ? (
-                          <>
-                            <span className={styles.dateStack}>
-                              {formatCurrencyAmount(platformFee, pool.currency_code, pool.currency_decimal_places)}
-                            </span>
-                            <span className={styles.dateStack}>
-                              {platformFeePercent}% of losing stake
-                            </span>
-                          </>
-                        ) : (
-                          <span className={styles.dateStack}>Set winner first</span>
-                        )}
+                        ) : <span className={styles.cellSubtext}>Winner not selected</span>}
                       </td>
                       <td>
-                        {canEditSimpleStatus ? (
-                          <select
-                            className={styles.statusSelect}
-                            disabled={Boolean(updatingStatusIds[pool.id])}
-                            value={pool.status}
-                            onChange={(event) => handleStatusChange(pool.id, event.target.value)}
-                          >
-                            {EDITABLE_POOL_STATUSES.map((statusOption) => (
-                              <option key={statusOption.value} value={statusOption.value}>
-                                {statusOption.label}
-                              </option>
-                            ))}
-                          </select>
-                        ) : null}
                         <span className={`${styles.tableStatus} ${getStatusClassName(pool.status)}`}>
-                          {pool.status === 'settled' ? 'Completed' : pool.status}
+                          {pool.status === 'awaiting_result' ? 'Needs result' : pool.status === 'locked' ? 'Closed' : pool.status}
                         </span>
+                      </td>
+                      <td className={styles.operationsCell}>
+                        {pool.status === 'pending' ? (
+                          <button className={styles.startPoolButton} disabled={isBusy} type="button" onClick={() => handleStatusChange(pool.id, 'open')}>
+                            {isBusy ? 'Starting…' : 'Start pool'}
+                          </button>
+                        ) : null}
+                        {pool.status === 'open' ? (
+                          <button className={styles.lockTableButton} disabled={isBusy} type="button" onClick={() => runPoolAction(pool.id, () => lockAdminPool(pool.id), 'Pool closed to new entries.')}>
+                            {isBusy ? 'Closing…' : 'Close entries'}
+                          </button>
+                        ) : null}
+                        {canSetWinner ? (
+                          <>
+                            {pool.status === 'locked' ? (
+                              <label className={styles.winnerSelectField}>
+                                <span>Winning outcome</span>
+                                <select
+                                  disabled={isBusy}
+                                  value={String(winningOptionIds[pool.id] || pool.winning_option_id || '')}
+                                  onChange={(event) => setWinningOptionIds((current) => ({ ...current, [pool.id]: event.target.value }))}
+                                >
+                                  <option value="">Select outcome</option>
+                                  {options.map((option) => (
+                                    <option key={option.id} value={option.id}>
+                                      {option.option_label} · {formatCurrencyAmount(option.total_staked, pool.currency_code, pool.currency_decimal_places)}
+                                    </option>
+                                  ))}
+                                </select>
+                              </label>
+                            ) : (
+                              <div className={styles.recordedWinner}>
+                                <span>Recorded outcome</span>
+                                <strong>{selectedWinningOption?.option_label || 'Winner not recorded'}</strong>
+                              </div>
+                            )}
+                            <button
+                              className={pool.status === 'locked' ? styles.startPoolButton : styles.settlePoolButton}
+                              disabled={isBusy || !selectedWinningOptionId}
+                              type="button"
+                              onClick={() => runPoolAction(pool.id, async () => {
+                                if (pool.status === 'locked') {
+                                  await setAdminPoolResult(pool.id, selectedWinningOptionId)
+                                  return
+                                }
+                                await settleAdminPool(pool.id)
+                              }, pool.status === 'locked' ? 'Winner recorded. Review it before settling.' : 'Pool settled and payouts processed.')}
+                            >
+                              {isBusy ? 'Updating…' : pool.status === 'locked' ? 'Record winner' : 'Settle pool'}
+                            </button>
+                          </>
+                        ) : null}
+                        {canCancelPool ? (
+                          <button className={styles.cancelTableButton} disabled={isBusy} type="button" onClick={() => runPoolAction(pool.id, () => cancelAdminPool(pool.id), 'Pool cancelled and refunded.')}>
+                            Cancel pool
+                          </button>
+                        ) : null}
+                        {!canCancelPool ? <span className={styles.cellSubtext}>No action required</span> : null}
                       </td>
                     </tr>
                   )
