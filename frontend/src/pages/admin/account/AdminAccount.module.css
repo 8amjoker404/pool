@@ -178,6 +178,31 @@
   color: #991b1b;
 }
 
+/* Shared operations workspace treatment */
+.userCard,
+.walletCard,
+.summaryCard,
+.panel {
+  border-color: #e5ece8;
+  border-radius: 13px;
+  box-shadow: 0 4px 14px rgba(27, 54, 42, 0.025);
+}
+
+.userCard { background: #fff; }
+.hero { align-items: stretch; }
+.title { color: #172923; letter-spacing: -.045em; }
+.subtitle { color: #74827c; line-height: 1.6; }
+.eyebrow { color: #27836d; font-size: .68rem; }
+.walletCard { background: #fff; }
+.walletCardActive { border-color: #58a98a; box-shadow: 0 0 0 3px rgba(39, 131, 109, .1); }
+.walletCard span { color: #27836d; }
+.walletCard strong,.summaryCard strong,.userCard strong,.panelHeader h3 { color: #253a30; }
+.panel { padding: 22px; }
+.table th,.table td { border-bottom-color: #edf1ee; }
+.table th { color: #8a9791; font-size: .68rem; }
+.filterButton { border-radius: 9px; background: #eaf5ef; color: #24785e; }
+.error { border: 1px solid #f0d3ce; border-radius: 10px; background: #fff7f5; }
+
 @media (max-width: 900px) {
   .hero,
   .walletGrid,

@@ -1,10 +1,40 @@
 import { useMemo, useState } from 'react'
 import { FiChevronDown, FiChevronRight } from 'react-icons/fi'
+import { FiActivity, FiAward, FiCalendar, FiTv, FiTrendingUp, FiUsers } from 'react-icons/fi'
 import {
+  GiBaseballBat,
+  GiBasketballBall,
+  GiBoxingGlove,
+  GiHockey,
   GiSoccerBall,
-  GiPodiumWinner,
+  GiTennisRacket,
+  GiVolleyballBall,
 } from 'react-icons/gi'
 import styles from './DesktopSidebar.module.css'
+
+const SPORT_ICONS = {
+  baseball: GiBaseballBat,
+  basketball: GiBasketballBall,
+  boxing: GiBoxingGlove,
+  hockey: GiHockey,
+  soccer: GiSoccerBall,
+  tennis: GiTennisRacket,
+  volleyball: GiVolleyballBall,
+}
+
+const EVENT_ICONS = {
+  competitions: FiAward,
+  cryptocurrency: FiTrendingUp,
+  politics: FiUsers,
+  'reality show': FiTv,
+  sports: FiActivity,
+}
+
+function categoryIcon(name, type) {
+  const normalizedName = String(name || '').trim().toLowerCase().replace(/[_-]+/g, ' ').replace(/\s+/g, ' ')
+  if (type === 'sport') return SPORT_ICONS[normalizedName] || FiActivity
+  return EVENT_ICONS[normalizedName] || FiCalendar
+}
 
 function SidebarSection({ title, items, isOpen, onToggle, selectedItem, onSelectItem }) {
   return (
@@ -56,7 +86,7 @@ export default function DesktopSidebar({ categoriesByType, selectedCategoryId, o
       (categoriesByType?.sport || []).map((category) => ({
         id: category.id,
         label: category.name,
-        Icon: GiSoccerBall,
+        Icon: categoryIcon(category.name, 'sport'),
       })),
     [categoriesByType],
   )
@@ -66,7 +96,7 @@ export default function DesktopSidebar({ categoriesByType, selectedCategoryId, o
       (categoriesByType?.event || []).map((category) => ({
         id: category.id,
         label: category.name,
-        Icon: GiPodiumWinner,
+        Icon: categoryIcon(category.name, 'event'),
       })),
     [categoriesByType],
   )

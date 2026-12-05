@@ -214,6 +214,26 @@
   font-weight: 700;
 }
 
+/* Match the compact, calm admin workspace used across the operations area. */
+.header,.queueCard,.feeCard {
+  border-color: #e5ece8;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(27, 54, 42, .025);
+}
+.header { padding: 23px; }
+.header h1,.sectionHeader h2,.queueCard h3 { color: #253a30; letter-spacing: -.035em; }
+.header p,.sectionHeader span,.metaRow span,.reviewStamp { color: #74827c; }
+.eyebrow { color: #27836d; font-size: .68rem; font-weight: 800; }
+.feeCard input,.field input,.field textarea { border-color: #dce6e0; border-radius: 9px; background: #fbfcfb; color: #253a30; }
+.feeCard input:focus,.field input:focus,.field textarea:focus { border-color: #55a98a; box-shadow: 0 0 0 3px rgba(39,131,109,.11); }
+.statusPill,.optionChip { background: #eaf5ef; color: #24785e; }
+.statusMuted { border-radius: 7px; background: #f0f3f1; color: #63736b; }
+.primaryButton,.dangerButton { border-radius: 9px; box-shadow: none; }
+.primaryButton { background: #16785f; }
+.primaryButton:hover { background: #11664f; }
+.errorBanner,.successBanner,.loadingCard { border-radius: 10px; }
+
 @media (max-width: 1024px) {
   .feeGrid,
   .reviewGrid {

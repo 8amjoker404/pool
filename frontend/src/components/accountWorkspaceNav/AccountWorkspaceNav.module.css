@@ -38,3 +38,13 @@
   border-color: transparent;
   box-shadow: 0 14px 28px rgba(8, 123, 104, 0.16);
 }
+
+.nav { gap: 8px; margin-bottom: 18px; }
+.link,.linkButton { min-height: 38px; padding: 0 15px; border-radius: 8px; background: #fff; border-color: #e0e9e3; color: #60746a; font-size: .82rem; }
+.link:hover,.linkButton:hover { border-color: #bcd9c7; color: #267753; background: #f5faf6; }
+.linkActive { border-color: #d5eadc; background: #eaf5ee; color: #216d4d; box-shadow: inset 0 0 0 1px rgba(39,124,93,.04); }
+
+@media (max-width: 760px) {
+  .nav { flex-wrap: nowrap; width: 100%; overflow-x: auto; }
+  .link,.linkButton { flex: 0 0 auto; }
+}

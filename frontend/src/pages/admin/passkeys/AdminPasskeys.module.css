@@ -108,6 +108,21 @@
   align-items: start;
 }
 
+.summaryCard,.createCard,.detailCard {
+  border-color: #e5ece8;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(27, 54, 42, .025);
+}
+.eyebrow { color: #27836d; font-size: .68rem; }
+.title,.summaryCard strong,.cardHeader h3 { color: #253a30; letter-spacing: -.04em; }
+.subtitle { color: #74827c; line-height: 1.6; }
+.field input { border-color: #dce6e0; border-radius: 9px; background: #fbfcfb; }
+.field input:focus { border-color: #55a98a; box-shadow: 0 0 0 3px rgba(39,131,109,.11); }
+.primaryButton { border-radius: 9px; background: #16785f; box-shadow: none; }
+.primaryButton:hover { background: #11664f; }
+.secondaryButton,.deleteButton,.copyButton { border-radius: 8px; }
+
 .createCard,
 .detailCard {
   background: rgba(255, 255, 255, 0.95);

@@ -676,6 +676,40 @@
   color: #087b68;
 }
 
+/* Keep pool creation, scheduling, and management in the shared admin visual system. */
+.createCard,.listCard {
+  border-color: #e5ece8;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(27, 54, 42, .025);
+}
+.listCard { overflow: hidden; }
+.title,.cardHeader h3,.cardHeader h4 { color: #253a30; letter-spacing: -.04em; }
+.eyebrow { color: #27836d; font-size: .68rem; }
+.subtitle,.cardHeader span,.fieldHint { color: #74827c; }
+.field input,.field select,.field textarea,.optionRow input,.actionRow select,.dateTimeTrigger {
+  border-color: #dce6e0;
+  border-radius: 9px;
+  background: #fbfcfb;
+  color: #253a30;
+}
+.field input:focus,.field select:focus,.field textarea:focus,.optionRow input:focus,.actionRow select:focus {
+  outline: none;
+  border-color: #55a98a;
+  box-shadow: 0 0 0 3px rgba(39,131,109,.11);
+}
+.dateTimeTriggerIcon { background: #eaf5ef; color: #24785e; }
+.dateTimePanel { border-color: #dfebe4; border-radius: 12px; background: #f8fbf9; box-shadow: 0 8px 22px rgba(27,54,42,.05); }
+.calendarNavButton { border-color: #dce6e0; border-radius: 8px; color: #24785e; }
+.calendarDaySelected { background: #16785f; }
+.primaryButton { border-radius: 9px; background: #16785f; box-shadow: none; }
+.primaryButton:hover { background: #11664f; }
+.secondaryButton,.dangerButton,.ghostButton,.removeButton { border-radius: 8px; }
+.adminPoolTable th { background: #f6f8f7; color: #7d8a83; }
+.adminPoolTable th,.adminPoolTable td { border-bottom-color: #e9eeeb; }
+.tableTabActive { color: #16785f; border-color: #16785f; }
+.feedbackError,.feedbackSuccess,.emptyState { border-radius: 10px; }
+
 @media (max-width: 1180px) {
   .layout {
     grid-template-columns: 1fr;

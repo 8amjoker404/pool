@@ -1387,3 +1387,134 @@
     gap: 8px;
   }
 }
+
+/* Account overview refresh: wider desktop workspace and deliberate small-screen flow. */
+.page {
+  background:
+    radial-gradient(ellipse at 12% 2%, rgba(86, 173, 136, .09), transparent 32%),
+    #f5f8f6;
+  color: #18352a;
+}
+
+.main {
+  max-width: 1120px;
+  padding: calc(var(--wepool-header-height) + 28px) clamp(18px, 4vw, 42px) calc(var(--wepool-footer-height) + 40px);
+  box-sizing: border-box;
+}
+
+.profileShell {
+  max-width: 100%;
+  border: 1px solid #e2ebe5;
+  border-radius: 18px;
+  box-shadow: 0 12px 34px rgba(25, 62, 45, .07);
+}
+
+.profileHeader {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(330px, .92fr);
+  grid-template-rows: auto auto;
+  align-items: center;
+  gap: 14px 30px;
+  padding: clamp(22px, 3vw, 34px);
+}
+
+.userRow { grid-column: 1; grid-row: 1; grid-template-columns: 76px minmax(0, 1fr); gap: 17px; margin: 0; }
+.avatarWrap { width: 72px; height: 72px; border-color: #dcebe3; background: #f4faf6; }
+.avatarMark { width: 38px; height: 38px; border-width: 3px; }
+.avatarMark::before { height: 38px; left: 17px; top: -2px; width: 3px; }
+.avatarMark::after { width: 38px; left: -2px; top: 17px; height: 3px; }
+.userName { margin: 0 0 5px; color: #1c3429; font-size: clamp(1.35rem, 2vw, 1.8rem); letter-spacing: -.04em; }
+.userId { color: #819087; font-size: .9rem; font-weight: 600; }
+.changePictureButton { grid-column: 1; grid-row: 2; justify-self: start; margin: 0 0 0 93px; color: #277c5d; font-size: .82rem; }
+.changePictureButton:hover { color: #145b41; text-decoration: underline; }
+.earningCard { grid-column: 2; grid-row: 1 / span 2; min-height: 158px; margin: 0; padding: 22px; border: 1px solid #d7eade; border-radius: 14px; background: linear-gradient(140deg, #f0f8f3, #e5f3ea); }
+.earningCard h2 { max-width: 100%; margin-bottom: 10px; color: #1c694d; font-size: clamp(1.65rem, 3vw, 2.35rem); line-height: 1.12; overflow-wrap: anywhere; }
+.earningCard p { color: #648171; font-size: .86rem; font-weight: 650; }
+.walletSwitcher { grid-column: 1 / -1; grid-row: 3; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 8px; }
+.walletSwitchButton { padding: 12px 13px; border: 1px solid #e3ebe6; border-radius: 10px; background: #fff; transition: border-color .15s ease, background .15s ease, transform .15s ease; }
+.walletSwitchButton:hover { border-color: #b9d9c6; transform: translateY(-1px); }
+.walletSwitchButton span { color: #34785b; font-size: .7rem; letter-spacing: .05em; }
+.walletSwitchButton strong { margin-top: 6px; color: #294539; font-size: .86rem; }
+.walletSwitchButtonActive { border-color: #65ac83; background: #f0f8f3; box-shadow: 0 0 0 2px rgba(39,124,93,.08); }
+.profileDivider { height: 1px; background: #e8eee9; }
+.profileTabs { min-height: 60px; padding: 0 22px; border-bottom: 1px solid #e8eee9; }
+.profileTabButton { height: 60px; position: relative; color: #708078; font-size: .78rem; letter-spacing: .04em; }
+.profileTabButtonActive { color: #227852; }
+.profileTabButtonActive::after { position: absolute; right: 20%; bottom: -1px; left: 20%; height: 2px; border-radius: 2px; background: #31855f; content: ''; }
+.profilePanel { min-height: 150px; }
+.historyFilterMenu { min-height: 76px; display: flex; justify-content: flex-start; gap: 8px; padding: 16px 26px; border: 0; background: #fff; box-shadow: none; }
+.historyFilterButton,.historyFilterActive { min-height: 34px; padding: 0 13px; border: 1px solid #e2ebe5; border-radius: 7px; color: #718178; font-size: .7rem; }
+.historyFilterActive { border-color: #d3e9dc; background: #eff7f1; color: #237650; }
+.historyCard { padding: 22px 26px; border-bottom: 1px solid #edf1ee; }
+.historyHead { align-items: center; margin-bottom: 14px; }
+.historyHead h2 { color: #273e32; font-size: 1rem; }
+.historyAmount { color: #a84d45; font-size: .93rem; }
+.historyAmount span { width: 23px; height: 23px; background: #fae9e6; color: #a84d45; font-size: .82rem; }
+.historyAmountPositive { color: #257d55; }
+.historyAmountPositive span { background: #e4f3e9; color: #257d55; }
+.stakeLabel,.historyStatus { font-size: .84rem; }
+.historyDate { color: #849188; font-size: .78rem; }
+.emptyProfilePanel { padding: 36px 22px; color: #79877f; font-size: .9rem; font-weight: 550; border: 0; }
+.settingsTop { padding: 18px 26px; background: #f8faf8; }
+.settingsTop h2 { color: #263e32; font-size: .95rem; }
+.settingsTop button { color: #a34840; font-size: .72rem; }
+.settingsBody { padding: 24px 26px 30px; }
+.idLine { margin-bottom: 20px; color: #77857d; font-size: .84rem; }
+.idLine span { color: #304b3c; font-weight: 700; }
+.settingRow { min-height: 60px; margin: 0; padding: 13px 0; border-bottom: 1px solid #eef2ef; grid-template-columns: 30px minmax(0,1fr) auto; gap: 12px; }
+.settingRow p { color: #354c40; font-size: .85rem; overflow-wrap: anywhere; }
+.settingIcon { transform: scale(.78); transform-origin: center; }
+.settingAction,.settingActionGreen { color: #287d5c; font-size: .72rem; }
+.settingActionGreen { color: #39835e; }
+.walletLine { max-width: 100%; color: #4f7963 !important; font-size: .78rem !important; }
+.sectionLabel { margin: 20px -26px 8px; padding: 14px 26px; background: #f8faf8; color: #354c40; font-size: .82rem; }
+.securityRow { min-height: 52px; margin: 0; padding: 10px 0; border-bottom: 1px solid #eef2ef; }
+.securityRow span { color: #354c40; font-size: .85rem; }
+.securityRow button { color: #287d5c; font-size: .76rem; white-space: normal; text-align: right; }
+.errorBanner { border-radius: 10px; color: #9b463c; }
+
+@media (max-width: 760px) {
+  .page { padding-top: 0; }
+  .main { padding: calc(var(--wepool-header-height) + 18px) 14px calc(var(--wepool-footer-height) + 28px); }
+  .main > nav { display: flex; margin: 0 0 14px; padding-bottom: 4px; overflow-x: auto; flex-wrap: nowrap; scrollbar-width: none; }
+  .main > nav::-webkit-scrollbar { display: none; }
+  .profileHeader { grid-template-columns: minmax(0,1fr); gap: 13px; padding: 20px; }
+  .userRow { grid-column: 1; grid-row: 1; }
+  .changePictureButton { grid-column: 1; grid-row: 2; margin-left: 89px; }
+  .earningCard { grid-column: 1; grid-row: 3; min-height: 120px; }
+  .walletSwitcher { grid-column: 1; grid-row: 4; display: grid; grid-template-columns: repeat(auto-fit,minmax(125px,1fr)); margin: 0; }
+  .profileTabs { padding: 0 10px; }
+  .historyCard { padding: 18px 20px; }
+  .settingRow { grid-template-columns: 28px minmax(0,1fr); gap: 9px; }
+  .settingRow > :last-child { grid-column: 2; justify-self: start; }
+  .securityRow { align-items: flex-start; flex-wrap: wrap; }
+}
+
+@media (max-width: 480px) {
+  .page { padding-top: 0; }
+  .main { padding: calc(var(--wepool-header-height) + 12px) 10px calc(var(--wepool-footer-height) + env(safe-area-inset-bottom) + 24px); }
+  .main > nav { gap: 7px; }
+  .main > nav a,.main > nav button { min-height: 38px; padding: 0 13px; font-size: .8rem; }
+  .profileShell { border-radius: 14px; }
+  .profileHeader { padding: 17px 15px; }
+  .userRow { grid-template-columns: 58px minmax(0,1fr); gap: 12px; }
+  .avatarWrap { width: 56px; height: 56px; }
+  .avatarMark { width: 31px; height: 31px; }
+  .avatarMark::before { height: 31px; left: 14px; }
+  .avatarMark::after { width: 31px; top: 14px; }
+  .changePictureButton { margin-left: 70px; }
+  .earningCard { min-height: 104px; padding: 16px 12px; }
+  .earningCard h2 { font-size: clamp(1.35rem, 7vw, 1.8rem); }
+  .walletSwitcher { grid-template-columns: repeat(auto-fit,minmax(112px,1fr)); gap: 7px; }
+  .walletSwitchButton { padding: 10px; }
+  .walletSwitchButton strong { font-size: .76rem; }
+  .profileTabButton { gap: 5px; font-size: .68rem; }
+  .historyHead { align-items: flex-start; flex-direction: column; gap: 10px; }
+  .stakeRow { flex-wrap: wrap; }
+  .settingsTop,.settingsBody { padding-left: 16px; padding-right: 16px; }
+  .settingRow { grid-template-columns: 25px minmax(0,1fr); gap: 8px; }
+  .settingRow > :last-child { grid-column: 2; justify-self: start; }
+  .sectionLabel { margin-right: -16px; margin-left: -16px; padding-right: 16px; padding-left: 16px; }
+  .securityRow { align-items: flex-start; }
+  .securityRow button { max-width: 45%; }
+}

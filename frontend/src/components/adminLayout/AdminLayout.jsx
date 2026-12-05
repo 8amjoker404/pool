@@ -50,7 +50,7 @@ function NavItem({ to, label, icon: Icon, compact, onNavigate }) {
   )
 }
 
-function Navigation({ compact = false, isSuperAdmin, pathname, onNavigate }) {
+function Navigation({ compact = false, isSuperAdmin, pathname, onNavigate, onExpand }) {
   const [poolsExpanded, setPoolsExpanded] = useState(pathname.startsWith('/admin/pools'))
   const poolsActive = pathname.startsWith('/admin/pools')
 
@@ -65,7 +65,7 @@ function Navigation({ compact = false, isSuperAdmin, pathname, onNavigate }) {
           aria-expanded={poolsExpanded}
           aria-label={compact ? 'Toggle pool navigation' : undefined}
           className={`${styles.navLink} ${poolsActive ? styles.navLinkActive : ''}`}
-          onClick={() => setPoolsExpanded((expanded) => !expanded)}
+          onClick={() => compact ? onExpand?.() : setPoolsExpanded((expanded) => !expanded)}
           title={compact ? 'Pools' : undefined}
           type="button"
         >
@@ -167,7 +167,7 @@ export default function AdminLayout() {
         </div>
 
         <div className={styles.sidebarNav}>
-          <Navigation compact={isDesktopCollapsed} isSuperAdmin={isSuperAdmin} onNavigate={closeMobileNav} pathname={location.pathname} />
+          <Navigation compact={isDesktopCollapsed} isSuperAdmin={isSuperAdmin} onExpand={() => setIsDesktopCollapsed(false)} onNavigate={closeMobileNav} pathname={location.pathname} />
         </div>
 
         <div className={styles.sidebarFooter}>

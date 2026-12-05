@@ -125,6 +125,13 @@
   text-decoration: none;
 }
 
+.card { border: 1px solid #e5ece8; border-radius: 16px; box-shadow: 0 18px 48px rgba(27,54,42,.09); }
+.copy { background: linear-gradient(145deg,#123a2f,#19785f); }
+.input { min-height: 46px; border-color: #dce6e0; border-radius: 9px; background: #fbfcfb; }
+.input:focus { outline: none; border-color: #55a98a; box-shadow: 0 0 0 3px rgba(39,131,109,.11); }
+.submitButton { min-height: 46px; border-radius: 9px; background: #16785f; }
+.submitButton:hover:not(:disabled) { background: #11664f; }
+
 @media (max-width: 860px) {
   .card {
     grid-template-columns: 1fr;
