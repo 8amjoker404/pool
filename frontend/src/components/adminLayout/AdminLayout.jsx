@@ -59,6 +59,7 @@ function Navigation({ compact = false, isSuperAdmin, pathname, onNavigate, onExp
       <span className={styles.navCaption}>Workspace</span>
       <NavItem compact={compact} icon={FiHome} label="Overview" onNavigate={onNavigate} to="/admin/dashboard" />
       <NavItem compact={compact} icon={FiCreditCard} label="Wallet & fees" onNavigate={onNavigate} to="/admin/account" />
+      <NavItem compact={compact} icon={FiUsers} label="Users" onNavigate={onNavigate} to="/admin/users" />
 
       <div className={styles.navGroup}>
         <button
@@ -119,6 +120,8 @@ export default function AdminLayout() {
         ? 'All pools'
         : location.pathname.includes('/passkeys')
           ? 'Access keys'
+          : location.pathname.includes('/users')
+            ? 'Users'
           : location.pathname.includes('/account')
             ? 'Wallet & fees'
             : 'Overview'

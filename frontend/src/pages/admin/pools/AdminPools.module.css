@@ -783,7 +783,7 @@
 .operationsCell { min-width: 240px !important; }
 .winnerSelectField { margin: 0 0 8px; color: #62736a; font-size: .67rem; }
 .winnerSelectField select { min-height: 36px; border-color: #dce7e0; border-radius: 7px; color: #344a3e; font-size: .72rem; }
-.startPoolButton,.settlePoolButton,.lockTableButton,.cancelTableButton { width: 100%; min-height: 35px; margin: 0 0 7px; padding: 0 10px; border: 1px solid transparent; border-radius: 7px; color: #fff; font-size: .7rem; font-weight: 750; cursor: pointer; }
+.startPoolButton,.settlePoolButton,.lockTableButton,.cancelTableButton,.deleteTableButton { width: 100%; min-height: 35px; margin: 0 0 7px; padding: 0 10px; border: 1px solid transparent; border-radius: 7px; color: #fff; font-size: .7rem; font-weight: 750; cursor: pointer; }
 .startPoolButton { background: #18785c; }
 .startPoolButton:hover:not(:disabled) { background: #125f48; }
 .settlePoolButton { background: #315f85; }
@@ -792,7 +792,9 @@
 .lockTableButton:hover:not(:disabled) { background: #dcebe0; }
 .cancelTableButton { background: transparent; border-color: #f0deda; color: #a45449; }
 .cancelTableButton:hover:not(:disabled) { background: #fff5f3; }
-.startPoolButton:disabled,.settlePoolButton:disabled,.lockTableButton:disabled,.cancelTableButton:disabled { cursor: wait; opacity: .58; }
+.deleteTableButton { background: transparent; border-color: #eedbd8; color: #a34f46; }
+.deleteTableButton:hover:not(:disabled) { background: #fff4f2; border-color: #e7c5bf; }
+.startPoolButton:disabled,.settlePoolButton:disabled,.lockTableButton:disabled,.cancelTableButton:disabled,.deleteTableButton:disabled { cursor: not-allowed; opacity: .5; }
 .recordedWinner { margin-bottom: 9px; padding: 8px 9px; border: 1px solid #e2ebe5; border-radius: 7px; background: #f8fbf9; }
 .recordedWinner span { display: block; color: #849188; font-size: .62rem; }
 .recordedWinner strong { display: block; margin-top: 3px; color: #315441; font-size: .74rem; }

@@ -12,6 +12,7 @@ const withdrawalRoutes = require("./routes/withdrawalRoutes");
 const adminCategoryRoutes = require("./routes/adminCategoryRoutes");
 const adminPoolRoutes = require("./routes/adminPoolRoutes");
 const adminPoolReviewRoutes = require("./routes/adminPoolReviewRoutes");
+const adminUserRoutes = require("./routes/adminUserRoutes");
 const superAdminRoutes = require("./routes/superAdminRoutes");
 const userPoolRoutes = require("./routes/userPoolRoutes");
 const { authenticateToken } = require("./middleware/authMiddleware");
@@ -69,6 +70,12 @@ app.use(
   authenticateToken,
   authorizeRoles("admin", "super_admin"),
   adminPoolReviewRoutes
+);
+app.use(
+  "/api/admin/users",
+  authenticateToken,
+  authorizeRoles("admin", "super_admin"),
+  adminUserRoutes
 );
 app.use("/api/super-admin", superAdminRoutes);
 

@@ -258,6 +258,63 @@ router.patch("/:id", async (req, res) => {
   }
 });
 
+// Permanently removes a pool that has never received an entry.
+router.delete("/:id", async (req, res) => {
+  try {
+    const poolId = Number(req.params.id);
+
+    if (!Number.isInteger(poolId) || poolId <= 0) {
+      return res.status(400).json({ message: "Invalid pool id" });
+    }
+
+    const [poolRows] = await db.execute(
+      "SELECT id, title FROM pools WHERE id = ?",
+      [poolId]
+    );
+
+    if (poolRows.length === 0) {
+      return res.status(404).json({ message: "Pool not found" });
+    }
+
+    const [entryRows] = await db.execute(
+      "SELECT COUNT(*) AS total FROM pool_entries WHERE pool_id = ?",
+      [poolId]
+    );
+
+    if (Number(entryRows[0].total) > 0) {
+      return res.status(409).json({
+        message: "Pools with entries cannot be deleted. Cancel the pool to refund active entries.",
+      });
+    }
+
+    await db.execute(
+      `UPDATE pools
+       SET winning_option_id = NULL
+       WHERE id = ?
+         AND NOT EXISTS (SELECT 1 FROM pool_entries WHERE pool_id = ?)` ,
+      [poolId, poolId]
+    );
+
+    const [result] = await db.execute(
+      `DELETE FROM pools
+       WHERE id = ?
+         AND NOT EXISTS (SELECT 1 FROM pool_entries WHERE pool_id = ?)`,
+      [poolId, poolId]
+    );
+
+    if (result.affectedRows === 0) {
+      return res.status(409).json({
+        message: "The pool could not be deleted because it now has entries. Cancel it to refund active entries.",
+      });
+    }
+
+    res.json({ message: "Pool deleted", pool_id: poolId });
+  } catch (err) {
+    console.error(err);
+    res.status(400).json({ message: err.message || "Could not delete pool" });
+  }
+});
+
 // Adds an option to an editable pool.
 router.post("/:id/options", async (req, res) => {
   const connection = await db.getConnection();

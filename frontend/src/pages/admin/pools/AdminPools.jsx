@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import {
   cancelAdminPool,
   createAdminPool,
+  deleteAdminPool,
   fetchAdminPools,
   lockAdminPool,
   setAdminPoolResult,
@@ -187,13 +188,11 @@ function getPoolTab(pool) {
   if (pool.status === 'cancelled') return 'cancelled'
   if (pool.status === 'settled') return 'settled'
   if (['locked', 'awaiting_result'].includes(pool.status)) return 'results'
+  if (pool.status === 'open') return 'open'
+  if (pool.status === 'pending' && pool.start_time && new Date(pool.start_time) > new Date()) return 'upcoming'
   if (pool.status === 'pending') return 'pending'
 
-  if (pool.start_time && new Date(pool.start_time) > new Date()) {
-    return 'upcoming'
-  }
-
-  return 'open'
+  return 'pending'
 }
 
 function getPoolUserId(pool) {
@@ -514,6 +513,17 @@ export default function AdminPools({ view = 'create' }) {
     }
   }
 
+  const handleDeletePool = async (pool) => {
+    if (Number(pool.total_pool_entries || 0) > 0) return
+
+    const confirmed = window.confirm(
+      `Permanently delete “${pool.title}”? This pool has no entries and cannot be restored.`,
+    )
+    if (!confirmed) return
+
+    await runPoolAction(pool.id, () => deleteAdminPool(pool.id), 'Pool deleted.')
+  }
+
   return (
     <section className={styles.section}>
       <Toast
@@ -817,6 +827,7 @@ export default function AdminPools({ view = 'create' }) {
                   const canSetWinner = ['locked', 'awaiting_result'].includes(pool.status)
                   const canCancelPool = !['settled', 'cancelled'].includes(pool.status)
                   const isBusy = Boolean(updatingStatusIds[pool.id])
+                  const entryCount = Number(pool.total_pool_entries || 0)
 
                   return (
                     <tr key={pool.id}>
@@ -908,7 +919,16 @@ export default function AdminPools({ view = 'create' }) {
                             Cancel pool
                           </button>
                         ) : null}
-                        {!canCancelPool ? <span className={styles.cellSubtext}>No action required</span> : null}
+                        <button
+                          className={styles.deleteTableButton}
+                          disabled={isBusy || entryCount > 0}
+                          title={entryCount > 0 ? 'Pools with entries are retained for transaction history. Cancel to refund active entries.' : 'Permanently delete this empty pool.'}
+                          type="button"
+                          onClick={() => handleDeletePool(pool)}
+                        >
+                          Delete pool
+                        </button>
+                        {!canCancelPool && entryCount > 0 ? <span className={styles.cellSubtext}>Retained for transaction history</span> : null}
                       </td>
                     </tr>
                   )

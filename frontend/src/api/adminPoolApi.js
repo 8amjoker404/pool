@@ -65,3 +65,12 @@ export async function cancelAdminPool(poolId) {
     throw new Error(getErrorMessage(error))
   }
 }
+
+export async function deleteAdminPool(poolId) {
+  try {
+    const { data } = await api.delete(`/admin/pools/${poolId}`)
+    return data
+  } catch (error) {
+    throw new Error(getErrorMessage(error))
+  }
+}

@@ -15,6 +15,7 @@ import AdminAccount from './pages/admin/account/AdminAccount'
 import AdminRegister from './pages/admin/register/AdminRegister'
 import AdminPasskeys from './pages/admin/passkeys/AdminPasskeys'
 import AdminPoolSubmissions from './pages/admin/poolSubmissions/AdminPoolSubmissions'
+import AdminUsers from './pages/admin/users/AdminUsers'
 import AccountDashboard from './pages/account/AccountDashboard'
 import AccountWallets from './pages/account/AccountWallets'
 import PoolResultsPage from './pages/results/PoolResultsPage'
@@ -40,6 +41,7 @@ function App() {
               <Route index element={<Navigate to="/admin/dashboard" replace />} />
               <Route path="dashboard" element={<AdminDashboard />} />
               <Route path="account" element={<AdminAccount />} />
+              <Route path="users" element={<AdminUsers />} />
               <Route path="pools" element={<AdminPools view="existing" />} />
               <Route path="pools/create" element={<AdminPools view="create" />} />
               <Route path="pools/existing" element={<Navigate to="/admin/pools" replace />} />
