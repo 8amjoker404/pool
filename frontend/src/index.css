@@ -1,15 +1,15 @@
 :root {
-  --weeja-header-height: 72px;
-  --weeja-footer-height: 142px;
-  --text: #4f5d78;
-  --text-h: #0f172a;
-  --bg: #f3f6fb;
-  --border: #d9e2ef;
-  --code-bg: #edf2f9;
-  --accent: #1d4dd5;
-  --accent-bg: rgba(29, 77, 213, 0.1);
-  --accent-border: rgba(29, 77, 213, 0.3);
-  --social-bg: rgba(237, 242, 249, 0.9);
+  --wepool-header-height: 72px;
+  --wepool-footer-height: 142px;
+  --text: #536779;
+  --text-h: #102b3a;
+  --bg: #f4f8f7;
+  --border: #dce8e5;
+  --code-bg: #e8f1ee;
+  --accent: #087b68;
+  --accent-bg: rgba(8, 123, 104, 0.1);
+  --accent-border: rgba(8, 123, 104, 0.3);
+  --social-bg: rgba(232, 241, 238, 0.9);
   --shadow:
     rgba(15, 23, 42, 0.08) 0 18px 35px -20px, rgba(15, 23, 42, 0.04) 0 10px 18px -12px;
 
@@ -44,10 +44,10 @@ body {
 body {
   margin: 0;
   min-width: 320px;
-  padding-bottom: calc(var(--weeja-footer-height) + env(safe-area-inset-bottom));
+  padding-bottom: calc(var(--wepool-footer-height) + env(safe-area-inset-bottom));
   background:
-    radial-gradient(circle at top, rgba(29, 77, 213, 0.08), transparent 28%),
-    linear-gradient(180deg, #f7f9fc 0%, #eef3f9 100%);
+    radial-gradient(circle at top, rgba(8, 123, 104, 0.07), transparent 28%),
+    linear-gradient(180deg, #f8fbfa 0%, #f0f5f3 100%);
 }
 
 #root {
@@ -119,7 +119,7 @@ code {
 
 @media (min-width: 992px) {
   :root {
-    --weeja-footer-height: 84px;
+    --wepool-footer-height: 84px;
   }
 }
 

@@ -84,7 +84,7 @@ export default function AccountDashboard() {
   )
 
   const accountId = formatAccountId(profile?.id)
-  const displayName = profile?.name || 'Weeja user'
+  const displayName = profile?.name || 'WePool user'
   const walletAddress = getWalletAddress(selectedWallet)
 
   if (loading) {

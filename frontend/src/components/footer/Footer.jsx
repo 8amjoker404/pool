@@ -10,7 +10,7 @@ export default function Footer() {
       <div className={styles.inner}>
         <div className={styles.copyrightSection}>
           <p className={styles.copyrightText}>
-            &copy; {currentYear} <span className={styles.separator}>-</span> Weeja All Rights Reserved
+            &copy; {currentYear} <span className={styles.separator}>-</span> WePool All Rights Reserved
           </p>
         </div>
 

@@ -138,7 +138,7 @@ export default function AdminLayout() {
         </button>
 
         <div className={styles.mobileTopbarText}>
-          <span className={styles.mobileTopbarEyebrow}>Weeja</span>
+          <span className={styles.mobileTopbarEyebrow}>WePool</span>
           <strong>{activeTitle}</strong>
         </div>
 
@@ -159,7 +159,7 @@ export default function AdminLayout() {
           <div className={styles.sidebarHeaderBlock}>
             <div className={styles.sidebarTop}>
               <div className={styles.brandBlock}>
-                <p className={styles.eyebrow}>Weeja Admin</p>
+                <p className={styles.eyebrow}>WePool Admin</p>
                 {!isDesktopCollapsed && <h1 className={styles.brand}>Control Center</h1>}
                 {!isDesktopCollapsed && (
                   <p className={styles.meta}>
@@ -204,7 +204,7 @@ export default function AdminLayout() {
           <aside className={styles.mobileDrawer} onClick={(event) => event.stopPropagation()}>
             <div className={styles.mobileDrawerHeader}>
               <div>
-                <p className={styles.eyebrow}>Weeja Admin</p>
+                <p className={styles.eyebrow}>WePool Admin</p>
                 <h2 className={styles.mobileDrawerTitle}>Navigation</h2>
               </div>
               <button

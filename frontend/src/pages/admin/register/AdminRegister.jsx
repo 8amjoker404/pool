@@ -88,7 +88,7 @@ export default function AdminRegister() {
             type="email"
             value={form.email}
             onChange={handleChange('email')}
-            placeholder="admin@weeja.com"
+            placeholder="admin@example.com"
             autoComplete="email"
             disabled={loading}
           />

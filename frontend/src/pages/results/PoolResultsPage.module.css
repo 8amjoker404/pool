@@ -2,14 +2,14 @@
   min-height: 100vh;
   overflow-x: hidden;
   background: #f4f4f6;
-  padding-top: var(--weeja-header-height);
+  padding-top: var(--wepool-header-height);
 }
 
 .main {
   width: 100%;
   max-width: 414px;
   margin: 0 auto;
-  padding: 0 0 calc(var(--weeja-footer-height) + 16px);
+  padding: 0 0 calc(var(--wepool-footer-height) + 16px);
   overflow-x: hidden;
   box-sizing: border-box;
 }
@@ -377,7 +377,7 @@
 
   .main {
     max-width: 760px;
-    padding: calc(var(--weeja-header-height) + 24px) 20px 96px;
+    padding: calc(var(--wepool-header-height) + 24px) 20px 96px;
   }
 
   .toolbar,

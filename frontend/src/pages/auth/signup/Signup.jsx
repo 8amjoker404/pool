@@ -154,7 +154,7 @@ export default function Signup() {
             </form>
 
             <p className={styles.termsText}>
-              By signing up, you have agreed to Weeja{' '}
+              By signing up, you have agreed to WePool{' '}
               <span className={styles.linkText}>terms and conditions</span>
             </p>
             <p className={styles.footerText}>

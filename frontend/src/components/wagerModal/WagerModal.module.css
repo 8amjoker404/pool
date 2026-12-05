@@ -1,6 +1,6 @@
 .overlay {
   position: fixed;
-  top: var(--weeja-header-height);
+  top: var(--wepool-header-height);
   left: 0;
   right: 0;
   bottom: 0;

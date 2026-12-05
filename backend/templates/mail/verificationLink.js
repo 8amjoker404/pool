@@ -3,9 +3,9 @@
  * @returns {{ subject: string; text: string; html: string }}
  */
 function verificationLinkTemplate({ verificationUrl, expiresMinutes = 15 }) {
-  const subject = "Verify your Weeja email";
+  const subject = "Verify your WePool email";
   const text = [
-    "Welcome to Weeja.",
+    "Welcome to WePool.",
     `Verify your email by opening this link: ${verificationUrl}`,
     `This link expires in ${expiresMinutes} minutes.`,
     "If you did not create an account, you can ignore this email.",

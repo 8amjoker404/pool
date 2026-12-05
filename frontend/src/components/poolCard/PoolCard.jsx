@@ -20,7 +20,7 @@ export default function PoolCard({
   showMore,
   activeOption,
   poolSize = '10,000 USDT',
-  weejians = '200',
+  participants = '200',
   minStakeRaw = 0,
   onJoin,
   totalPoolEntries = 0,
@@ -203,7 +203,7 @@ export default function PoolCard({
             <span className={styles.desktopInfoLabel}>Minimum:</span> {minStakeDisplay || amount}
           </span>
           <span className={styles.desktopInfoItem}>
-            <span className={styles.desktopInfoLabel}>Entries:</span> {weejians}
+            <span className={styles.desktopInfoLabel}>Entries:</span> {participants}
           </span>
         </div>
         <div className={styles.desktopInfoRight}>

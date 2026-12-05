@@ -54,7 +54,7 @@ export default function AdminLogin() {
     <div className={styles.page}>
       <section className={styles.card}>
         <div className={styles.copy}>
-          <p className={styles.eyebrow}>Weeja Admin</p>
+          <p className={styles.eyebrow}>WePool Admin</p>
           <h1 className={styles.title}>Sign in to manage pools</h1>
         </div>
 
@@ -68,7 +68,7 @@ export default function AdminLogin() {
             type="text"
             value={identifier}
             onChange={(event) => setIdentifier(event.target.value)}
-            placeholder="superadmin or admin@weeja.com"
+            placeholder="Admin email or username"
             autoComplete="username"
             disabled={loading}
           />

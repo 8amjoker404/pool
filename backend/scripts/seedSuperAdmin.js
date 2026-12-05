@@ -5,7 +5,7 @@ const db = require("../config/db");
 
 async function seedSuperAdmin() {
   const name = process.env.SUPER_ADMIN_NAME || "superadmin";
-  const email = process.env.SUPER_ADMIN_EMAIL || "superadmin@weeja.com";
+  const email = process.env.SUPER_ADMIN_EMAIL || "superadmin@wepool.com";
   const password = process.env.SUPER_ADMIN_PASSWORD || "123456";
 
   const passwordHash = await bcrypt.hash(password, 10);

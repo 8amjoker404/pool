@@ -4,8 +4,8 @@
   left: 0;
   right: 0;
   width: 100%;
-  height: var(--weeja-header-height);
-  background: #1d4dd5;
+  height: var(--wepool-header-height);
+  background: #09251f;
   color: #ffffff;
   z-index: 1200;
   overflow: hidden;
@@ -75,7 +75,7 @@
 .mobileCreateButton {
   min-width: 0;
   max-width: 134px;
-  background: #ff8b2b;
+  background: #138a72;
   border: none;
   border-radius: 999px;
   color: #ffffff;
@@ -111,7 +111,7 @@
 }
 
 .logoAccent {
-  color: #ff9b3a;
+  color: #8ce3c5;
 }
 
 .navLinks {
@@ -185,11 +185,11 @@
 
 .loginButton {
   background: rgba(255, 255, 255, 0.95);
-  color: #ff8b2b;
+  color: #138a72;
 }
 
 .signUpButton {
-  background: #ff8b2b;
+  background: #138a72;
   color: #ffffff;
 }
 

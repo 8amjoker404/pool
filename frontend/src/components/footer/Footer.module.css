@@ -3,7 +3,7 @@
   padding: 0;
   background: #eef2f7;
   width: 100%;
-  min-height: var(--weeja-footer-height);
+  min-height: var(--wepool-footer-height);
   box-sizing: border-box;
   position: fixed;
   left: 0;

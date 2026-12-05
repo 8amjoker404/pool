@@ -2,8 +2,8 @@
   min-height: 100vh;
   width: 100%;
   overflow-x: hidden;
-  background: #f3f3f5;
-  padding: var(--weeja-header-height) 0 0;
+  background: #f4f8f7;
+  padding: var(--wepool-header-height) 0 0;
   display: flex;
   flex-direction: column;
   box-sizing: border-box;
@@ -16,7 +16,7 @@
 
 .desktopLayout {
   width: 100%;
-  padding: 0 0 calc(var(--weeja-footer-height) + 16px);
+  padding: 0 0 calc(var(--wepool-footer-height) + 16px);
   box-sizing: border-box;
 }
 
@@ -221,8 +221,8 @@
 
   .desktopLayout {
     background:
-      radial-gradient(circle at top center, rgba(29, 77, 213, 0.08), transparent 26%),
-      linear-gradient(180deg, #f5f8fc 0%, #eef3f9 100%);
+      radial-gradient(circle at top center, rgba(8, 123, 104, 0.07), transparent 26%),
+      linear-gradient(180deg, #f8fbfa 0%, #eef5f2 100%);
     max-width: var(--layout-max);
     margin: 0 auto;
     padding: 22px 20px 32px;

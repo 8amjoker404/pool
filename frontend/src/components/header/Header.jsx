@@ -10,7 +10,7 @@ import styles from './Header.module.css'
 
 const poolLinks = [
   { label: 'Popular', to: '/' },
-  { label: 'Opened', to: '/?tab=OPEN' },
+  { label: 'Open pools', to: '/?tab=OPEN' },
   { label: 'Newest', to: '/?tab=NEWEST' },
   { label: 'Sport Pool', to: '/?tab=SPORT' },
   { label: 'Event Pool', to: '/?tab=EVENTS' },
@@ -67,7 +67,7 @@ export default function Header() {
             </button>
             <button className={styles.mobileLogoButton} type="button" onClick={() => navigate('/')}>
               <div className={styles.mobileLogo}>
-                Wee<span className={styles.logoAccent}>ja</span>
+                We<span className={styles.logoAccent}>Pool</span>
               </div>
             </button>
             <button
@@ -82,14 +82,14 @@ export default function Header() {
                 navigate('/login')
               }}
             >
-              {user ? 'Create Event' : 'Login'}
+              {user ? 'Create Pool' : 'Login'}
             </button>
           </div>
 
           <div className={styles.desktopBar}>
             <button className={styles.logoButton} type="button" onClick={() => navigate('/')}>
               <div className={styles.logo}>
-                Wee<span className={styles.logoAccent}>ja</span>
+                We<span className={styles.logoAccent}>Pool</span>
               </div>
             </button>
 

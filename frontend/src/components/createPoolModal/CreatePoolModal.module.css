@@ -131,7 +131,7 @@
 
 @media (max-width: 640px) {
   .overlay {
-    top: var(--weeja-header-height);
+    top: var(--wepool-header-height);
     left: 0;
     right: 0;
     bottom: 0;
@@ -142,7 +142,7 @@
 
   .modal {
     width: 100%;
-    max-height: calc(100vh - var(--weeja-header-height) - 24px);
+    max-height: calc(100vh - var(--wepool-header-height) - 24px);
     margin-top: 8px;
   }
 

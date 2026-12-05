@@ -1129,7 +1129,7 @@
 @media (max-width: 640px) {
   .page {
     background: #ffffff;
-    padding-top: var(--weeja-header-height);
+    padding-top: var(--wepool-header-height);
   }
 
   .createCard {
@@ -1142,7 +1142,7 @@
   }
 
   .main {
-    padding: 0 0 calc(var(--weeja-footer-height) + 16px);
+    padding: 0 0 calc(var(--wepool-footer-height) + 16px);
     max-width: 414px;
   }
 

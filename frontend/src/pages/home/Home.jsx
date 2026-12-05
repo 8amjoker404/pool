@@ -73,7 +73,7 @@ function formatPoolCard(pool, wallets = []) {
       pool.currency_code,
       pool.currency_decimal_places,
     ),
-    weejians: String(pool.total_pool_entries || 0),
+    participants: String(pool.total_pool_entries || 0),
     createdAt: createdDate?.toISOString() || new Date().toISOString(),
     poolEndTime: lockDate
       ? lockDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
