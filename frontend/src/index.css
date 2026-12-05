@@ -1,0 +1,145 @@
+:root {
+  --weeja-header-height: 72px;
+  --weeja-footer-height: 142px;
+  --text: #4f5d78;
+  --text-h: #0f172a;
+  --bg: #f3f6fb;
+  --border: #d9e2ef;
+  --code-bg: #edf2f9;
+  --accent: #1d4dd5;
+  --accent-bg: rgba(29, 77, 213, 0.1);
+  --accent-border: rgba(29, 77, 213, 0.3);
+  --social-bg: rgba(237, 242, 249, 0.9);
+  --shadow:
+    rgba(15, 23, 42, 0.08) 0 18px 35px -20px, rgba(15, 23, 42, 0.04) 0 10px 18px -12px;
+
+  --sans: 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --heading: 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, Consolas, monospace;
+
+  font: 16px/1.55 var(--sans);
+  letter-spacing: 0.01em;
+  color-scheme: light;
+  color: var(--text);
+  background: var(--bg);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  padding-bottom: calc(var(--weeja-footer-height) + env(safe-area-inset-bottom));
+  background:
+    radial-gradient(circle at top, rgba(29, 77, 213, 0.08), transparent 28%),
+    linear-gradient(180deg, #f7f9fc 0%, #eef3f9 100%);
+}
+
+#root {
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  min-height: 100vh;
+  box-sizing: border-box;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--heading);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--text-h);
+}
+
+h1 {
+  font-size: clamp(2.45rem, 4vw, 4.1rem);
+  margin: 0;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 2vw, 2.1rem);
+  margin: 0;
+}
+
+h3 {
+  font-size: clamp(1.15rem, 1.6vw, 1.4rem);
+  margin: 0;
+}
+
+h4 {
+  font-size: 1rem;
+  margin: 0;
+}
+
+p {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+code,
+.counter {
+  font-family: var(--mono);
+  display: inline-flex;
+  border-radius: 4px;
+  color: var(--text-h);
+}
+
+code {
+  font-size: 15px;
+  line-height: 135%;
+  padding: 4px 8px;
+  background: var(--code-bg);
+}
+
+@media (min-width: 992px) {
+  :root {
+    --weeja-footer-height: 84px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    font-size: 15px;
+  }
+
+  h1 {
+    font-size: clamp(1.85rem, 9vw, 2.45rem);
+    line-height: 1.12;
+  }
+
+  h2 {
+    font-size: clamp(1.28rem, 6vw, 1.72rem);
+    line-height: 1.16;
+  }
+
+  h3 {
+    font-size: clamp(1.05rem, 4.5vw, 1.25rem);
+    line-height: 1.2;
+  }
+}

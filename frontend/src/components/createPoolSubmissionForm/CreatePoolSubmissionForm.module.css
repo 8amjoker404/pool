@@ -1,0 +1,304 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+
+.mobileIntro {
+  display: block;
+}
+
+.mobileTitle {
+  margin: 0;
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #222222;
+  margin-bottom: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.label,
+.labelWithIcon {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.labelWithIcon {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.infoIcon {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #64748b;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+}
+
+.control,
+.tagInput,
+.textareaBox textarea,
+.optionInput {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 16px;
+  border: 1px solid #cbd5e1;
+  padding: 13px 14px;
+  font: inherit;
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.textareaBox {
+  position: relative;
+}
+
+.textareaBox textarea {
+  min-height: 96px;
+  resize: vertical;
+  padding-bottom: 28px;
+}
+
+.counter {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  color: #94a3b8;
+  font-size: 0.8rem;
+}
+
+.control:focus,
+.tagInput:focus,
+.textareaBox textarea:focus,
+.optionInput:focus {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.16);
+}
+
+.tagRow,
+.optionComposer {
+  display: flex;
+  gap: 10px;
+  min-width: 0;
+}
+
+.tagInput,
+.optionInput {
+  flex: 1;
+  min-width: 0;
+}
+
+.tagType,
+.addButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 16px;
+  padding: 0 18px;
+  font: inherit;
+  font-weight: 700;
+}
+
+.tagType {
+  min-width: 96px;
+  background: #475569;
+  color: #ffffff;
+}
+
+.addButton {
+  min-width: 80px;
+  background: #1555a8;
+  color: #ffffff;
+  cursor: pointer;
+}
+
+.desktopGrid,
+.desktopSchedule {
+  display: grid;
+  gap: 14px;
+}
+
+.desktopGrid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.desktopSchedule {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.feeCard {
+  border-radius: 20px;
+  padding: 18px;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe);
+  color: #172554;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  border: 1px solid rgba(96, 165, 250, 0.18);
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.chip {
+  border: 0;
+  border-radius: 999px;
+  background: #eef4ff;
+  color: #1e3a8a;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  cursor: pointer;
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.chip span {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.submitButton {
+  width: 100%;
+  min-height: 52px;
+  border: 0;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #1d4dd5, #2563eb);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 1rem;
+  cursor: pointer;
+  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.2);
+}
+
+.submitButton:disabled,
+.addButton:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+@media (max-width: 1024px) {
+  .desktopGrid,
+  .desktopSchedule {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .form {
+    gap: 12px;
+  }
+
+  .mobileTitle {
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+  }
+
+  .label,
+  .labelWithIcon {
+    font-size: 0.96rem;
+    color: #444444;
+    font-weight: 400;
+  }
+
+  .control,
+  .tagInput,
+  .textareaBox textarea,
+  .optionInput {
+    min-height: 46px;
+    border-radius: 6px;
+    border-color: #e2e2e2;
+    background: #ffffff;
+    padding: 0 14px;
+  }
+
+  .textareaBox textarea {
+    min-height: 68px;
+    padding-top: 10px;
+    padding-bottom: 20px;
+  }
+
+  .tagRow,
+  .optionComposer {
+    gap: 0;
+    border: 1px solid #e2e2e2;
+    border-radius: 6px;
+    overflow: hidden;
+  }
+
+  .tagInput,
+  .optionInput {
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .tagType,
+  .addButton {
+    border-radius: 0;
+    min-width: 76px;
+    flex: 0 0 auto;
+  }
+
+  .addButton {
+    font-size: 0.82rem;
+    font-weight: 800;
+  }
+
+  .infoIcon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .chips {
+    gap: 10px;
+    margin-top: 2px;
+  }
+
+  .chip {
+    min-height: 34px;
+    border-radius: 30px;
+    border: 1.5px solid #1250a5;
+    background: #d7e8ff;
+    color: #5a86bd;
+    padding: 0 14px;
+  }
+
+  .chip span {
+    color: #1250a5;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .submitButton {
+    min-height: 50px;
+    background: #1555a8;
+    font-size: 1rem;
+    box-shadow: none;
+  }
+}

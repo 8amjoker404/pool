@@ -1,0 +1,170 @@
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1300;
+  background: rgba(13, 50, 100, 0.92);
+  padding: 40px 16px;
+  overflow-y: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+}
+
+.modal {
+  width: min(470px, 100%);
+  position: relative;
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.closeButton {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.34);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  cursor: pointer;
+  z-index: 1;
+}
+
+.loadingCard,
+.errorBanner {
+  padding: 16px 18px;
+  border-radius: 6px;
+  margin-bottom: 14px;
+  background: #ffffff;
+  border: 1px solid #e2e2e2;
+}
+
+.errorBanner {
+  color: #b03a2e;
+}
+
+.content {
+  display: block;
+}
+
+.formCard {
+  background: #ffffff;
+  border-radius: 6px;
+  padding: 42px 22px 34px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  min-width: 0;
+}
+
+.formSkeleton {
+  display: grid;
+  gap: 14px;
+}
+
+.skeletonTitle,
+.skeletonInput,
+.skeletonTextarea,
+.skeletonButton,
+.skeletonOptionRow span {
+  display: block;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e7e7ea 0%, #f6f6f7 48%, #e7e7ea 100%);
+  background-size: 220% 100%;
+  animation: skeletonPulse 1.25s ease-in-out infinite;
+}
+
+.skeletonTitle {
+  width: 150px;
+  height: 24px;
+  border-radius: 8px;
+}
+
+.skeletonInput {
+  width: 100%;
+  height: 46px;
+  border-radius: 8px;
+}
+
+.skeletonTextarea {
+  width: 100%;
+  height: 92px;
+  border-radius: 8px;
+}
+
+.skeletonOptionRow {
+  display: grid;
+  grid-template-columns: 1fr 78px;
+  gap: 10px;
+}
+
+.skeletonOptionRow span {
+  height: 42px;
+  border-radius: 8px;
+}
+
+.skeletonButton {
+  width: 100%;
+  height: 48px;
+  background: linear-gradient(90deg, #f0c07a 0%, #ffd99f 48%, #f0c07a 100%);
+  background-size: 220% 100%;
+}
+
+@keyframes skeletonPulse {
+  0% {
+    background-position: 100% 0;
+  }
+
+  100% {
+    background-position: -100% 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .overlay {
+    top: var(--weeja-header-height);
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 12px 12px 20px;
+    align-items: flex-start;
+    justify-content: center;
+  }
+
+  .modal {
+    width: 100%;
+    max-height: calc(100vh - var(--weeja-header-height) - 24px);
+    margin-top: 8px;
+  }
+
+  .closeButton {
+    top: -8px;
+    right: 0;
+    width: 32px;
+    height: 32px;
+    background: rgba(13, 50, 100, 0.88);
+    border-color: rgba(255, 255, 255, 0.18);
+    font-size: 1.1rem;
+  }
+
+  .formCard {
+    border-radius: 8px;
+    padding: 20px 16px 24px;
+  }
+
+  .loadingCard,
+  .errorBanner {
+    padding: 12px 14px;
+    margin-bottom: 12px;
+    font-size: 0.9rem;
+  }
+}

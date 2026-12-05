@@ -1,0 +1,720 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.pageHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: #ea580c;
+}
+
+.title {
+  margin: 0;
+  color: #0f172a;
+  font-size: 2.2rem;
+}
+
+.subtitle {
+  margin-top: 10px;
+  max-width: 56ch;
+  color: #475569;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(340px, 460px) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.layoutSingle {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.createCard,
+.listCard {
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 24px;
+  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
+}
+
+.createCard {
+  padding: 22px;
+}
+
+.listCard {
+  padding: 0;
+  overflow: hidden;
+  border-radius: 0;
+  background: #ffffff;
+}
+
+.cardHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.cardHeader h3,
+.cardHeader h4 {
+  margin: 0;
+  color: #0f172a;
+}
+
+.cardHeader span {
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field span {
+  color: #334155;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea,
+.optionRow input,
+.actionRow select {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  background: #f8fafc;
+  color: #0f172a;
+  padding: 12px 14px;
+}
+
+.fieldWide {
+  grid-column: 1 / -1;
+}
+
+.dateTimeField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dateTimeTrigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #cbd5e1;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+  color: #0f172a;
+  cursor: pointer;
+  text-align: left;
+}
+
+.dateTimeTriggerText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.dateTimeTriggerText strong {
+  font-size: 0.96rem;
+}
+
+.dateTimeTriggerText small {
+  color: #64748b;
+}
+
+.dateTimeTriggerIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 1.15rem;
+  flex: 0 0 auto;
+}
+
+.dateTimePanel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px;
+  width: min(100%, 420px);
+  min-width: min(100%, 320px);
+  border: 1px solid #dbeafe;
+  border-radius: 20px;
+  background:
+    radial-gradient(circle at top right, rgba(14, 165, 233, 0.08), transparent 30%),
+    #f8fbff;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+.calendarHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.calendarHeader strong {
+  color: #0f172a;
+  font-size: 1rem;
+}
+
+.calendarNavButton {
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid #bfdbfe;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1d4ed8;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.weekdayRow {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.weekdayRow span {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.calendarGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.calendarSpacer {
+  min-height: 42px;
+}
+
+.calendarDay {
+  min-height: 42px;
+  border: 1px solid #dbeafe;
+  border-radius: 14px;
+  background: #ffffff;
+  color: #0f172a;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.calendarDay:hover:not(:disabled),
+.calendarDay:focus-visible:not(:disabled) {
+  border-color: #60a5fa;
+  background: #eff6ff;
+}
+
+.calendarDaySelected {
+  border-color: transparent;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #ffffff;
+  box-shadow: 0 10px 18px rgba(37, 99, 235, 0.22);
+}
+
+.calendarDay:disabled {
+  cursor: not-allowed;
+  opacity: 0.38;
+}
+
+.timePickerRow {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.timeSelectField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.timeSelectField span {
+  color: #334155;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.fieldHint {
+  color: #64748b;
+  font-size: 0.82rem;
+  line-height: 1.4;
+}
+
+.readOnlyValue {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 52px;
+  padding: 14px 16px;
+  border: 1px solid #dbeafe;
+  border-radius: 16px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+}
+
+.inlineError {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff1f2;
+  color: #be123c;
+  font-weight: 600;
+}
+
+.optionsCard {
+  margin-top: 20px;
+  padding: 18px;
+  border-radius: 20px;
+  background: #f8fafc;
+}
+
+.optionList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.optionRow {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) 96px;
+  gap: 10px;
+}
+
+.optionIndex {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border-radius: 14px;
+  background: #e2e8f0;
+  color: #334155;
+  font-weight: 700;
+}
+
+.primaryButton,
+.secondaryButton,
+.dangerButton,
+.ghostButton,
+.removeButton {
+  border: none;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.primaryButton {
+  width: 100%;
+  min-height: 52px;
+  border-radius: 999px;
+  margin-top: 20px;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #ffffff;
+}
+
+.secondaryButton,
+.dangerButton,
+.ghostButton,
+.removeButton {
+  min-height: 42px;
+  border-radius: 12px;
+  padding: 0 14px;
+}
+
+.secondaryButton {
+  background: #dbeafe;
+  color: #1d4ed8;
+}
+
+.dangerButton,
+.removeButton {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.ghostButton {
+  background: #e2e8f0;
+  color: #0f172a;
+}
+
+.poolList {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.tableTabs {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  min-height: 80px;
+  background: #f4f4f5;
+}
+
+.tableTab {
+  border: none;
+  background: transparent;
+  color: #202023;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.tableTabActive {
+  color: #ff9800;
+}
+
+.adminTableWrap {
+  width: 100%;
+  overflow-x: auto;
+  background: #ffffff;
+}
+
+.adminPoolTable {
+  width: 100%;
+  min-width: 1540px;
+  border-collapse: collapse;
+  background: #ffffff;
+  color: #3f3f42;
+}
+
+.adminPoolTable th {
+  padding: 18px 18px;
+  border: 1px solid #e5e5e5;
+  background: #cfe2ff;
+  color: #34363a;
+  text-align: center;
+  font-size: 1rem;
+  line-height: 1.25;
+  font-weight: 900;
+}
+
+.adminPoolTable td {
+  min-width: 116px;
+  padding: 20px 14px;
+  border: 1px solid #e5e5e5;
+  vertical-align: top;
+  font-size: 0.96rem;
+  line-height: 1.45;
+}
+
+.poolTitleCell {
+  width: 300px;
+  min-width: 300px !important;
+}
+
+.poolTitleCell strong {
+  display: block;
+  color: #3a3a3d;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.winnerSelectField {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: 16px;
+  color: #47474a;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.winnerSelectField select {
+  width: 100%;
+  min-height: 40px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #34363a;
+  font: inherit;
+  padding: 0 10px;
+}
+
+.tableActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+  margin-top: 20px;
+}
+
+.votedButton,
+.endPoolButton,
+.lockTableButton,
+.cancelTableButton {
+  min-width: 96px;
+  min-height: 36px;
+  border: none;
+  border-radius: 999px;
+  color: #ffffff;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.votedButton {
+  background: #b0f8bc;
+}
+
+.endPoolButton {
+  background: #ff9ca6;
+}
+
+.lockTableButton {
+  background: #ffd79b;
+}
+
+.cancelTableButton {
+  background: #ff0019;
+}
+
+.votedButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.dateStack {
+  display: block;
+}
+
+.boldMoney {
+  color: #34363a;
+  font-weight: 900;
+}
+
+.tableStatus {
+  display: block;
+  margin-top: 8px;
+  text-transform: capitalize;
+  font-weight: 500;
+}
+
+.statusSelect {
+  width: 100%;
+  min-width: 128px;
+  min-height: 38px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  background: #ffffff;
+  color: #34363a;
+  font: inherit;
+  font-weight: 700;
+  padding: 0 10px;
+}
+
+.statusLocked,
+.statusCancelled {
+  color: #ff0019;
+}
+
+.statusCompleted {
+  color: #ff00d4;
+}
+
+.statusOpen {
+  color: #00a83b;
+}
+
+.tableEmpty {
+  padding: 30px !important;
+  color: #64748b;
+  text-align: center;
+}
+
+.poolCard {
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.scheduleCard {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid #dbeafe;
+  background:
+    radial-gradient(circle at top right, rgba(37, 99, 235, 0.06), transparent 34%),
+    #f8fbff;
+}
+
+.scheduleGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.primaryInlineButton {
+  min-height: 46px;
+  margin-top: 16px;
+  padding: 0 18px;
+  border: none;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #2563eb, #0ea5e9);
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.poolTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.poolTop h4 {
+  margin: 0;
+  color: #0f172a;
+}
+
+.poolTop p {
+  margin-top: 6px;
+  color: #64748b;
+}
+
+.pill {
+  height: fit-content;
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: #eff6ff;
+  color: #1d4ed8;
+  font-weight: 700;
+}
+
+.descriptionText {
+  margin-top: 14px;
+  color: #475569;
+}
+
+.metaGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+  color: #334155;
+  font-size: 0.92rem;
+}
+
+.optionBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.optionBadge {
+  border-radius: 999px;
+  padding: 8px 12px;
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.actionRow {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.feedbackError,
+.feedbackSuccess,
+.emptyState {
+  margin: 0;
+  padding: 14px 16px;
+  border-radius: 16px;
+}
+
+.feedbackError {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.feedbackSuccess {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.emptyState {
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+@media (max-width: 1180px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 820px) {
+  .grid,
+  .metaGrid,
+  .scheduleGrid,
+  .actionRow,
+  .optionRow,
+  .timePickerRow {
+    grid-template-columns: 1fr;
+  }
+
+  .dateTimePanel {
+    padding: 14px;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .calendarHeader {
+    flex-wrap: wrap;
+  }
+
+  .calendarHeader strong {
+    width: 100%;
+    order: -1;
+    text-align: center;
+  }
+
+  .weekdayRow,
+  .calendarGrid {
+    gap: 6px;
+  }
+
+  .calendarDay,
+  .calendarSpacer {
+    min-height: 38px;
+  }
+}

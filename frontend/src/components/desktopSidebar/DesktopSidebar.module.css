@@ -1,0 +1,131 @@
+.sidebar {
+  width: 100%;
+  background: #f4f6fb;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.sectionHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.sectionTitle {
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  color: #0f172a;
+}
+
+.sectionChevron {
+  color: rgba(15, 23, 42, 0.75);
+  font-size: 1.05rem;
+}
+
+.sectionBody {
+  padding: 2px 6px 10px;
+}
+
+.itemRow {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  cursor: pointer;
+  color: #0f172a;
+}
+
+.itemRowSelected {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border: none;
+  border-radius: 8px;
+  background: rgba(255, 139, 43, 0.12);
+  cursor: pointer;
+  color: #0f172a;
+}
+
+.itemRow:hover {
+  background: rgba(29, 77, 213, 0.06);
+}
+
+.itemRowSelected:hover {
+  background: rgba(255, 139, 43, 0.18);
+}
+
+.itemLeft {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.itemIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: #ffffff;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: rgba(15, 23, 42, 0.75);
+  flex: 0 0 auto;
+  font-size: 1rem;
+}
+
+.itemLabel {
+  font-size: 0.95rem;
+  color: #0f172a;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.itemChevron {
+  color: rgba(100, 116, 139, 0.9);
+  font-size: 1.1rem;
+  flex: 0 0 auto;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(148, 163, 184, 0.3);
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .sectionHeader {
+    padding: 12px 12px;
+  }
+
+  .itemRow {
+    padding: 8px 8px;
+  }
+
+  .itemIcon {
+    width: 28px;
+    height: 28px;
+    font-size: 0.98rem;
+  }
+
+  .itemLabel {
+    font-size: 0.92rem;
+  }
+}

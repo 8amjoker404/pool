@@ -1,0 +1,577 @@
+.card {
+  box-sizing: border-box;
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  background: #f8f8f9;
+  border: none;
+  border-radius: 4px;
+  padding: 18px;
+  box-shadow: none;
+}
+
+.desktopTopRow {
+  display: none;
+}
+
+.topRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.question {
+  font-size: 1.02rem;
+  line-height: 1.35;
+  font-weight: 800;
+  color: #202023;
+  margin: 0;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.shareButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: transparent;
+  color: #6d6d6d;
+  font-size: 1.08rem;
+  cursor: pointer;
+  flex: 0 0 auto;
+}
+
+.desktopAmount {
+  display: none;
+}
+
+.infoRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: flex-start;
+  margin-top: 12px;
+  min-width: 0;
+}
+
+.details {
+  display: grid;
+  gap: 5px;
+  color: #4c4c4f;
+  min-width: 0;
+}
+
+.metaLine,
+.dateLine {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.metaLine {
+  gap: 7px;
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.metaLine svg {
+  width: 14px;
+  height: 14px;
+  color: #626262;
+  flex: 0 0 auto;
+}
+
+.metaLabel {
+  color: #4f4f52;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.metaValue {
+  color: #4f4f52;
+  white-space: nowrap;
+}
+
+.dateLine {
+  gap: 15px;
+  padding-left: 21px;
+  color: #4f4f52;
+  font-size: 0.78rem;
+  line-height: 1.25;
+}
+
+.status {
+  display: inline-flex;
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #00b72f;
+  font-size: 0.78rem;
+  font-weight: 500;
+  max-width: fit-content;
+}
+
+.amountBlock {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  min-width: 0;
+  padding-top: 1px;
+  flex: 0 0 auto;
+}
+
+.amountText {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+}
+
+.amountText small,
+.desktopAmountLabel {
+  color: #64748b;
+  font-size: 0.68rem;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.currencyMark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #ff2f45;
+  color: #ffffff;
+  font-size: 0.74rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.amountValue {
+  color: #ff001f;
+  font-size: 0.98rem;
+  font-weight: 900;
+  overflow-wrap: anywhere;
+  white-space: nowrap;
+}
+
+.optionsRow {
+  display: grid;
+  gap: 9px;
+  margin-top: 17px;
+}
+
+.entryPanel {
+  display: none;
+  margin-top: 16px;
+  padding: 14px;
+  border-radius: 4px;
+  background: #f8fbff;
+  border: 1px solid #d9e6fb;
+  min-width: 0;
+}
+
+.entryHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  min-width: 0;
+}
+
+.entryHeader strong {
+  color: #172554;
+  font-size: 0.95rem;
+  min-width: 0;
+}
+
+.entryHeader span {
+  color: #64748b;
+  font-size: 0.82rem;
+  text-align: right;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.entryRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.stakeField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.stakeField span {
+  color: #475569;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.stakeField input {
+  width: 100%;
+  box-sizing: border-box;
+  min-height: 44px;
+  border-radius: 14px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  padding: 0 14px;
+}
+
+.stakeField input:focus {
+  outline: none;
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.14);
+}
+
+.joinButton {
+  min-height: 44px;
+  border: none;
+  border-radius: 999px;
+  padding: 0 16px;
+  background: linear-gradient(135deg, #1d4dd5, #2563eb);
+  color: #ffffff;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.joinButton:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+.helperText,
+.successText,
+.errorText {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+}
+
+.helperText {
+  color: #64748b;
+}
+
+.successText {
+  color: #15803d;
+}
+
+.errorText {
+  color: #b91c1c;
+}
+
+.desktopInfoRow {
+  display: none;
+}
+
+.optionButton,
+.optionButtonActive {
+  min-height: 40px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-size: 0.98rem;
+  font-weight: 800;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  cursor: pointer;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.optionButton {
+  background: #2f61ad;
+  color: #ffffff;
+}
+
+.optionButtonActive {
+  background: #ffb039;
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.moreButton {
+  width: 100%;
+  min-height: 40px;
+  margin-top: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  border: none;
+  background: #737373;
+  color: #ffffff;
+  font-size: 0.96rem;
+  font-weight: 800;
+  padding: 10px 16px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.moreButton svg {
+  transition: transform 0.2s ease;
+}
+
+.moreButton[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}
+
+@media (min-width: 992px) {
+  .card {
+    border-radius: 16px;
+    padding: 14px 14px 12px;
+    box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+  }
+
+  .topRow,
+  .infoRow {
+    display: none;
+  }
+
+  .desktopTopRow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .question {
+    font-size: 0.98rem;
+    line-height: 1.35;
+    min-width: 0;
+  }
+
+  .desktopRightGroup {
+    display: inline-flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex: 0 0 auto;
+  }
+
+  .desktopAmount {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 2px;
+    padding-top: 2px;
+  }
+
+  .desktopAmountValue {
+    color: #e11d48;
+    font-size: 0.9rem;
+    font-weight: 900;
+    letter-spacing: 0.02em;
+  }
+
+  .desktopCurrencyToken {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: rgba(100, 116, 139, 0.9);
+    letter-spacing: 0.08em;
+  }
+
+  .optionsRow {
+    margin-top: 12px;
+    display: grid;
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, 140px), 1fr)
+    );
+    gap: 10px;
+  }
+
+  .entryPanel {
+    display: block;
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 16px;
+  }
+
+  .optionButton,
+  .optionButtonActive {
+    min-width: 0;
+    padding: 10px 12px;
+    font-size: 0.9rem;
+  }
+
+  .desktopInfoRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(223, 227, 238, 0.9);
+    color: rgba(71, 85, 105, 0.95);
+    font-size: 0.78rem;
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .desktopInfoLeft,
+  .desktopInfoRight {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .desktopInfoRight {
+    justify-content: flex-end;
+    margin-left: auto;
+  }
+
+  .desktopInfoItem,
+  .desktopEnds {
+    white-space: normal;
+    overflow-wrap: anywhere;
+    word-break: break-word;
+  }
+
+  .desktopInfoLabel {
+    color: rgba(100, 116, 139, 0.95);
+    font-weight: 800;
+  }
+
+  .desktopStatus {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 22px;
+    padding: 0 10px;
+    border-radius: 999px;
+    background: rgba(34, 197, 94, 0.18);
+    color: #15803d;
+    border: 1px solid rgba(34, 197, 94, 0.35);
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1100px) {
+  .optionsRow {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, 120px), 1fr)
+    );
+    gap: 8px;
+  }
+}
+
+@media screen and (max-width: 768px) and (min-width: 480px) {
+  .card {
+    padding: 14px;
+  }
+
+  .question {
+    font-size: 0.9rem;
+  }
+
+  .infoRow {
+    flex-direction: column;
+  }
+
+  .amountBlock {
+    align-items: flex-start;
+  }
+
+  .currencyToken {
+    font-size: 0.7rem;
+  }
+  
+  .amountValue {
+    font-size: 1.2rem;
+  }
+
+  .entryRow {
+    grid-template-columns: 1fr;
+  }
+
+  .entryHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .optionsRow {
+    grid-template-columns: repeat(
+      auto-fit,
+      minmax(min(100%, 100px), 1fr)
+    );
+    gap: 8px;
+  }
+  
+  .optionButton,
+  .optionButtonActive {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+  
+  .moreButton {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+}
+@media screen and (max-width: 525px) {
+  .topRow {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .entryHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .entryHeader span {
+    text-align: left;
+  }
+
+  .shareButton {
+    width: 28px;
+    height: 28px;
+  }
+
+  .card {
+    padding: 18px;
+    border-radius: 4px;
+  }
+
+  .question {
+    font-size: 1.02rem;
+  }
+
+  .amountValue {
+    font-size: 0.98rem;
+  }
+
+  .entryRow {
+    grid-template-columns: 1fr;
+  }
+
+  .optionButton,
+  .optionButtonActive,
+  .moreButton,
+  .joinButton {
+    font-size: 0.86rem;
+  }
+}
