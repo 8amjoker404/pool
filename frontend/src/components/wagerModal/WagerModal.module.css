@@ -10,7 +10,7 @@
   justify-content: center;
   padding: 15px 24px 24px;
   overflow-y: auto;
-  background: rgba(33, 91, 166, 0.64);
+  background: rgba(9, 37, 31, 0.68);
   box-sizing: border-box;
 }
 
@@ -91,8 +91,8 @@
 
 .amountField input:focus {
   outline: none;
-  border-color: #ff9800;
-  box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.12);
+  border-color: #138a72;
+  box-shadow: 0 0 0 3px rgba(8, 123, 104, 0.12);
 }
 
 .balance {

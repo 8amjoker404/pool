@@ -3,9 +3,9 @@
   min-width: 0;
   max-width: 100%;
   width: 100%;
-  background: #f8f8f9;
-  border: none;
-  border-radius: 4px;
+  background: #ffffff;
+  border: 1px solid #dce8e5;
+  border-radius: 18px;
   padding: 18px;
   box-shadow: none;
 }
@@ -26,7 +26,7 @@
   font-size: 1.02rem;
   line-height: 1.35;
   font-weight: 800;
-  color: #202023;
+  color: #102b3a;
   margin: 0;
   flex: 1;
   min-width: 0;
@@ -42,7 +42,7 @@
   height: 28px;
   border-radius: 999px;
   background: transparent;
-  color: #6d6d6d;
+  color: #648078;
   font-size: 1.08rem;
   cursor: pointer;
   flex: 0 0 auto;
@@ -112,7 +112,7 @@
   padding: 0;
   border-radius: 0;
   background: transparent;
-  color: #00b72f;
+  color: #087b68;
   font-size: 0.78rem;
   font-weight: 500;
   max-width: fit-content;
@@ -151,7 +151,7 @@
   width: 18px;
   height: 18px;
   border-radius: 999px;
-  background: #ff2f45;
+  background: #138a72;
   color: #ffffff;
   font-size: 0.74rem;
   font-weight: 900;
@@ -159,7 +159,7 @@
 }
 
 .amountValue {
-  color: #ff001f;
+  color: #087b68;
   font-size: 0.98rem;
   font-weight: 900;
   overflow-wrap: anywhere;
@@ -176,9 +176,9 @@
   display: none;
   margin-top: 16px;
   padding: 14px;
-  border-radius: 4px;
-  background: #f8fbff;
-  border: 1px solid #d9e6fb;
+  border-radius: 16px;
+  background: #f5faf7;
+  border: 1px solid #dcebe5;
   min-width: 0;
 }
 
@@ -192,7 +192,7 @@
 }
 
 .entryHeader strong {
-  color: #172554;
+  color: #102b3a;
   font-size: 0.95rem;
   min-width: 0;
 }
@@ -229,16 +229,16 @@
   box-sizing: border-box;
   min-height: 44px;
   border-radius: 14px;
-  border: 1px solid #cbd5e1;
+  border: 1px solid #d4e2dd;
   background: #ffffff;
-  color: #0f172a;
+  color: #102b3a;
   padding: 0 14px;
 }
 
 .stakeField input:focus {
   outline: none;
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.14);
+  border-color: #58b99b;
+  box-shadow: 0 0 0 4px rgba(8, 123, 104, 0.12);
 }
 
 .joinButton {
@@ -246,7 +246,7 @@
   border: none;
   border-radius: 999px;
   padding: 0 16px;
-  background: linear-gradient(135deg, #1d4dd5, #2563eb);
+  background: linear-gradient(135deg, #087b68, #138a72);
   color: #ffffff;
   font-weight: 700;
   cursor: pointer;
@@ -296,12 +296,12 @@
 }
 
 .optionButton {
-  background: #2f61ad;
+  background: #087b68;
   color: #ffffff;
 }
 
 .optionButtonActive {
-  background: #ffb039;
+  background: #09251f;
   color: #ffffff;
   border-color: transparent;
 }
@@ -315,8 +315,8 @@
   justify-content: center;
   gap: 9px;
   border: none;
-  background: #737373;
-  color: #ffffff;
+  background: #e8f3ef;
+  color: #087b68;
   font-size: 0.96rem;
   font-weight: 800;
   padding: 10px 16px;
@@ -334,7 +334,7 @@
 
 @media (min-width: 992px) {
   .card {
-    border-radius: 16px;
+    border-radius: 18px;
     padding: 14px 14px 12px;
     box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
   }
@@ -374,7 +374,7 @@
   }
 
   .desktopAmountValue {
-    color: #e11d48;
+    color: #087b68;
     font-size: 0.9rem;
     font-weight: 900;
     letter-spacing: 0.02em;
@@ -418,7 +418,7 @@
     gap: 12px;
     margin-top: 10px;
     padding-top: 10px;
-    border-top: 1px solid rgba(223, 227, 238, 0.9);
+    border-top: 1px solid #e5eeeb;
     color: rgba(71, 85, 105, 0.95);
     font-size: 0.78rem;
     flex-wrap: wrap;
@@ -457,9 +457,9 @@
     height: 22px;
     padding: 0 10px;
     border-radius: 999px;
-    background: rgba(34, 197, 94, 0.18);
-    color: #15803d;
-    border: 1px solid rgba(34, 197, 94, 0.35);
+    background: #e0f4eb;
+    color: #087b68;
+    border: 1px solid #c2e8d7;
     font-weight: 900;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -553,7 +553,7 @@
 
   .card {
     padding: 18px;
-    border-radius: 4px;
+    border-radius: 16px;
   }
 
   .question {

@@ -1,13 +1,13 @@
 .panel {
-  background: #f4f6fb;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #dce8e5;
+  border-radius: 22px;
   overflow: hidden;
 }
 
 .headerRow {
   padding: 14px 14px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  border-bottom: 1px solid #e7efed;
 }
 
 .title {
@@ -15,7 +15,7 @@
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.12em;
-  color: #0f172a;
+  color: #102b3a;
 }
 
 .body {
@@ -26,18 +26,18 @@
 }
 
 .resultCard {
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  border-radius: 12px;
+  background: #f8fbfa;
+  border: 1px solid #e1ebe8;
+  border-radius: 16px;
   padding: 10px 10px;
 }
 
 .feedbackCard {
   padding: 12px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  color: #475569;
+  background: #f8fbfa;
+  border: 1px solid #e1ebe8;
+  color: #536779;
   font-size: 0.9rem;
 }
 
@@ -46,15 +46,15 @@
   gap: 10px;
   padding: 10px;
   border-radius: 12px;
-  background: rgba(255, 255, 255, 0.75);
-  border: 1px solid rgba(148, 163, 184, 0.25);
+  background: #f8fbfa;
+  border: 1px solid #e1ebe8;
 }
 
 .resultSkeleton span,
 .resultSkeleton strong {
   display: block;
   border-radius: 999px;
-  background: linear-gradient(90deg, #e5e7eb 0%, #f8fafc 48%, #e5e7eb 100%);
+  background: linear-gradient(90deg, #e5e7eb 0%, #f8fbfa 48%, #e5e7eb 100%);
   background-size: 220% 100%;
   animation: skeletonPulse 1.25s ease-in-out infinite;
 }
@@ -109,30 +109,30 @@
 }
 
 .answer {
-  background: rgba(29, 77, 213, 0.08);
-  color: #1d4dd5;
-  border: 1px solid rgba(29, 77, 213, 0.18);
+  background: #eaf5f0;
+  color: #087b68;
+  border: 1px solid #d2e8df;
 }
 
 .answerSelected {
-  background: rgba(34, 197, 94, 0.18);
-  color: #15803d;
-  border: 1px solid rgba(34, 197, 94, 0.35);
+  background: #e0f4eb;
+  color: #087b68;
+  border: 1px solid #c2e8d7;
 }
 
 .secondaryButton {
   width: 100%;
   height: 40px;
   border-radius: 999px;
-  border: 1px solid rgba(29, 77, 213, 0.55);
+  border: 1px solid rgba(8, 123, 104, 0.35);
   background: transparent;
-  color: #1d4dd5;
+  color: #087b68;
   font-weight: 800;
   cursor: pointer;
 }
 
 .secondaryButton:hover {
-  background: rgba(29, 77, 213, 0.06);
+  background: #eff8f4;
 }
 
 @media (min-width: 992px) and (max-width: 1199.98px) {

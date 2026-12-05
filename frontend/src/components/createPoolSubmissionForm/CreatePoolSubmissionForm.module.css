@@ -31,7 +31,7 @@
 .labelWithIcon {
   font-size: 0.92rem;
   font-weight: 700;
-  color: #334155;
+  color: #536779;
 }
 
 .labelWithIcon {
@@ -62,8 +62,8 @@
   border: 1px solid #cbd5e1;
   padding: 13px 14px;
   font: inherit;
-  background: #f8fafc;
-  color: #0f172a;
+  background: #f8fbfa;
+  color: #102b3a;
 }
 
 .textareaBox {
@@ -89,8 +89,8 @@
 .textareaBox textarea:focus,
 .optionInput:focus {
   outline: none;
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.16);
+  border-color: #58b99b;
+  box-shadow: 0 0 0 4px rgba(8, 123, 104, 0.16);
 }
 
 .tagRow,
@@ -148,13 +148,13 @@
 .feeCard {
   border-radius: 20px;
   padding: 18px;
-  background: linear-gradient(135deg, #eff6ff, #dbeafe);
-  color: #172554;
+  background: linear-gradient(135deg, #eff8f4, #e4f4ed);
+  color: #0e4b40;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 8px;
-  border: 1px solid rgba(96, 165, 250, 0.18);
+  border: 1px solid rgba(8, 123, 104, 0.18);
 }
 
 .chips {
@@ -166,8 +166,8 @@
 .chip {
   border: 0;
   border-radius: 999px;
-  background: #eef4ff;
-  color: #1e3a8a;
+  background: #eff8f4;
+  color: #087b68;
   display: inline-flex;
   align-items: center;
   gap: 12px;
@@ -188,12 +188,12 @@
   min-height: 52px;
   border: 0;
   border-radius: 999px;
-  background: linear-gradient(135deg, #1d4dd5, #2563eb);
+  background: linear-gradient(135deg, #087b68, #138a72);
   color: #ffffff;
   font-weight: 800;
   font-size: 1rem;
   cursor: pointer;
-  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 14px 28px rgba(8, 123, 104, 0.2);
 }
 
 .submitButton:disabled,
@@ -284,7 +284,7 @@
     min-height: 34px;
     border-radius: 30px;
     border: 1.5px solid #1250a5;
-    background: #d7e8ff;
+    background: #edf8f3;
     color: #5a86bd;
     padding: 0 14px;
   }

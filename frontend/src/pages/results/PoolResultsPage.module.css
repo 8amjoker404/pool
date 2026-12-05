@@ -1,7 +1,7 @@
 .page {
   min-height: 100vh;
   overflow-x: hidden;
-  background: #f4f4f6;
+  background: #f4f8f7;
   padding-top: var(--wepool-header-height);
 }
 
@@ -21,14 +21,14 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  background: #f7f7f8;
+  background: #f8fbfa;
   border-bottom: 1px solid rgba(15, 23, 42, 0.04);
   box-sizing: border-box;
 }
 
 .title {
   margin: 0;
-  color: #3f3f42;
+  color: #102b3a;
   font-size: 0.96rem;
   line-height: 1.2;
   font-weight: 800;
@@ -44,7 +44,7 @@
   padding: 0;
   border: none;
   background: transparent;
-  color: #3f3f42;
+  color: #102b3a;
   font: inherit;
   font-size: 1rem;
   font-weight: 800;
@@ -88,7 +88,7 @@
   border: none;
   border-top: 1px solid #e1e1e1;
   background: #ffffff;
-  color: #202023;
+  color: #102b3a;
   font: inherit;
   font-size: 0.88rem;
   font-weight: 900;
@@ -98,7 +98,7 @@
 .filterRow svg {
   width: 21px;
   height: 21px;
-  color: #353538;
+  color: #536779;
 }
 
 .filterOptions,
@@ -118,7 +118,7 @@
   min-height: 64px;
   border: none;
   background: transparent;
-  color: #404044;
+  color: #536779;
   text-align: left;
   font: inherit;
   font-size: 1rem;
@@ -126,7 +126,7 @@
 }
 
 .filterOptionActive {
-  color: #ff9800;
+  color: #138a72;
 }
 
 .resultsWrap,
@@ -135,7 +135,7 @@
 }
 
 .resultsDimmed {
-  background: rgba(33, 91, 166, 0.62);
+  background: rgba(9, 37, 31, 0.24);
 }
 
 .resultsDimmed .card,
@@ -162,7 +162,7 @@
 }
 
 .card:nth-child(odd) {
-  background: #f7f7f8;
+  background: #f8fbfa;
 }
 
 .cardTop {
@@ -176,7 +176,7 @@
 .cardTitle {
   margin: 0;
   min-width: 0;
-  color: #202023;
+  color: #102b3a;
   font-size: 1rem;
   line-height: 1.35;
   font-weight: 800;
@@ -199,7 +199,7 @@
   width: 18px;
   height: 18px;
   border-radius: 999px;
-  background: #ff2f45;
+  background: #138a72;
   color: #ffffff;
   font-size: 0.74rem;
   font-weight: 900;
@@ -207,7 +207,7 @@
 }
 
 .amount strong {
-  color: #ff001f;
+  color: #087b68;
   font-size: 0.98rem;
   line-height: 1.2;
   font-weight: 900;
@@ -238,21 +238,21 @@
 }
 
 .optionBlue {
-  background: #2f61ad;
+  background: #087b68;
   color: #ffffff;
   border: 2px solid transparent;
 }
 
 .optionOrange {
-  background: #ffb039;
+  background: #32a98b;
   color: #ffffff;
   border: 2px solid transparent;
 }
 
 .optionWinner {
-  background: #c4ffc7;
-  color: #202023;
-  border: 2px solid #00c936;
+  background: #e0f4eb;
+  color: #102b3a;
+  border: 2px solid #138a72;
 }
 
 .date {
@@ -270,7 +270,7 @@
 }
 
 .resultSkeleton:nth-child(odd) {
-  background: #f7f7f8;
+  background: #f8fbfa;
 }
 
 .skeletonHead {
@@ -286,7 +286,7 @@
 .skeletonDate {
   display: block;
   border-radius: 999px;
-  background: linear-gradient(90deg, #e5e5e8 0%, #f4f4f6 48%, #e5e5e8 100%);
+  background: linear-gradient(90deg, #e3eee9 0%, #f4f8f6 48%, #e3eee9 100%);
   background-size: 220% 100%;
   animation: skeletonPulse 1.25s ease-in-out infinite;
 }
@@ -371,8 +371,8 @@
 @media (min-width: 700px) {
   .page {
     background:
-      radial-gradient(circle at top, rgba(29, 77, 213, 0.08), transparent 24%),
-      linear-gradient(180deg, #f7f9fc 0%, #eef3f8 100%);
+      radial-gradient(circle at top, rgba(8, 123, 104, 0.08), transparent 24%),
+      linear-gradient(180deg, #f8fbfa 0%, #f1f6f4 100%);
   }
 
   .main {

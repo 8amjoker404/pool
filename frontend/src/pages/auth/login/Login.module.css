@@ -1,7 +1,7 @@
 .page {
   min-height: 100vh;
   width: 100%;
-  background: #eef2f7;
+  background: #f1f6f4;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -21,14 +21,15 @@
   max-width: 480px;
   background: #ffffff;
   border-radius: 24px;
-  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e1ebe8;
+  box-shadow: 0 20px 50px rgba(9, 37, 31, 0.08);
   padding: 32px 24px;
 }
 
 .title {
   margin: 0 0 24px;
   font-size: 1.55rem;
-  color: #111827;
+  color: #102b3a;
   text-align: center;
 }
 
@@ -40,7 +41,7 @@
 
 .label {
   font-size: 0.95rem;
-  color: #334155;
+  color: #536779;
   margin-bottom: 8px;
 }
 
@@ -48,16 +49,22 @@
   width: 100%;
   min-height: 48px;
   padding: 12px 14px;
-  border: 1px solid #d6d6d9;
+  border: 1px solid #dce8e5;
   border-radius: 14px;
-  background: #f8f8fb;
-  color: #0f172a;
+  background: #f8fbfa;
+  color: #102b3a;
   font-size: 0.95rem;
 }
 
 .input:focus {
-  outline: 2px solid #1d4dd5;
-  border-color: transparent;
+  outline: none;
+  border-color: #58b99b;
+  box-shadow: 0 0 0 4px rgba(8, 123, 104, 0.12);
+}
+
+.input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #f8fbfa inset;
+  -webkit-text-fill-color: #102b3a;
 }
 
 .passwordGroup {
@@ -87,7 +94,7 @@
 .forgotLink {
   border: none;
   background: transparent;
-  color: #f39c12;
+  color: #138a72;
   text-align: right;
   font-weight: 700;
   cursor: pointer;
@@ -99,7 +106,7 @@
   min-height: 50px;
   border: none;
   border-radius: 999px;
-  background: #f39c12;
+  background: #138a72;
   color: #ffffff;
   font-size: 1rem;
   font-weight: 700;
@@ -108,7 +115,7 @@
 }
 
 .submitButton:hover {
-  background: #e58b0b;
+  background: #087b68;
 }
 
 .submitButton:disabled {
@@ -136,7 +143,7 @@
 }
 
 .linkText {
-  color: #f39c12;
+  color: #138a72;
   font-weight: 700;
   text-decoration: none;
 }

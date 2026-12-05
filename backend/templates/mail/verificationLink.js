@@ -19,14 +19,14 @@ function verificationLinkTemplate({ verificationUrl, expiresMinutes = 15 }) {
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${subject}</title>
 </head>
-<body style="margin:0;padding:20px;background:#111111;font-family:Arial,Helvetica,sans-serif;">
+<body style="margin:0;padding:20px;background:#f1f6f4;font-family:Arial,Helvetica,sans-serif;">
   <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
     <tr>
       <td align="center">
-        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:430px;background:#ffffff;border-radius:8px;box-shadow:0 8px 25px rgba(255,255,255,0.18);overflow:hidden;">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:430px;background:#ffffff;border-radius:20px;box-shadow:0 16px 40px rgba(9,37,31,0.12);overflow:hidden;">
           <tr>
             <td style="padding:72px 28px 55px;text-align:center;">
-              <div style="width:82px;height:56px;background:#f000d4;border-radius:8px;margin:0 auto 42px;position:relative;overflow:hidden;">
+              <div style="width:82px;height:56px;background:#09251f;border-radius:12px;margin:0 auto 42px;position:relative;overflow:hidden;">
                 <div style="position:absolute;top:10px;left:-4px;width:54px;height:8px;background:#ffffff;border-radius:20px;transform:rotate(38deg);transform-origin:center;"></div>
                 <div style="position:absolute;top:10px;right:-4px;width:54px;height:8px;background:#ffffff;border-radius:20px;transform:rotate(-38deg);transform-origin:center;"></div>
               </div>
@@ -34,7 +34,7 @@ function verificationLinkTemplate({ verificationUrl, expiresMinutes = 15 }) {
               <p style="margin:0 0 36px;font-size:18px;line-height:1.55;color:#555555;">
                 A link has been sent to your mail, please follow the link to verify your email address.
               </p>
-              <a href="${verificationUrl}" style="display:inline-block;width:100%;max-width:320px;background:#ff9800;color:#ffffff;text-decoration:none;font-size:20px;font-weight:700;padding:18px 20px;border-radius:999px;">
+              <a href="${verificationUrl}" style="display:inline-block;width:100%;max-width:320px;background:#138a72;color:#ffffff;text-decoration:none;font-size:20px;font-weight:700;padding:18px 20px;border-radius:999px;">
                 Verify Email
               </a>
               <p style="margin:22px 0 0;font-size:13px;line-height:1.5;color:#666666;">

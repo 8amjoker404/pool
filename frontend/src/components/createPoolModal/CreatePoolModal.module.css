@@ -115,7 +115,7 @@
 .skeletonButton {
   width: 100%;
   height: 48px;
-  background: linear-gradient(90deg, #f0c07a 0%, #ffd99f 48%, #f0c07a 100%);
+  background: linear-gradient(90deg, #cce9dd 0%, #edf8f3 48%, #cce9dd 100%);
   background-size: 220% 100%;
 }
 

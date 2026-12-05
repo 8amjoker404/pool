@@ -1,5 +1,7 @@
 import { useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
+import Header from '../../../components/header/Header'
+import Footer from '../../../components/footer/Footer'
 import { loginUser } from '../../../api/authApi'
 import { clearSession, isAdminUser, setSession } from '../../../api/session'
 import styles from './AdminLogin.module.css'
@@ -52,55 +54,59 @@ export default function AdminLogin() {
 
   return (
     <div className={styles.page}>
-      <section className={styles.card}>
-        <div className={styles.copy}>
-          <p className={styles.eyebrow}>WePool Admin</p>
-          <h1 className={styles.title}>Sign in to manage pools</h1>
-        </div>
+      <Header />
+      <main className={styles.main}>
+        <section className={styles.card}>
+          <div className={styles.copy}>
+            <p className={styles.eyebrow}>WePool Admin</p>
+            <h1 className={styles.title}>Sign in to manage pools</h1>
+          </div>
 
-        <form className={styles.form} onSubmit={handleSubmit} noValidate>
-          <label className={styles.label} htmlFor="admin-identifier">
-            Username or email
-          </label>
-          <input
-            id="admin-identifier"
-            className={styles.input}
-            type="text"
-            value={identifier}
-            onChange={(event) => setIdentifier(event.target.value)}
-            placeholder="Admin email or username"
-            autoComplete="username"
-            disabled={loading}
-          />
+          <form className={styles.form} onSubmit={handleSubmit} noValidate>
+            <label className={styles.label} htmlFor="admin-identifier">
+              Username or email
+            </label>
+            <input
+              id="admin-identifier"
+              className={styles.input}
+              type="text"
+              value={identifier}
+              onChange={(event) => setIdentifier(event.target.value)}
+              placeholder="Admin email or username"
+              autoComplete="username"
+              disabled={loading}
+            />
 
-          <label className={styles.label} htmlFor="admin-password">
-            Password
-          </label>
-          <input
-            id="admin-password"
-            className={styles.input}
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            placeholder="Enter your password"
-            autoComplete="current-password"
-            disabled={loading}
-          />
+            <label className={styles.label} htmlFor="admin-password">
+              Password
+            </label>
+            <input
+              id="admin-password"
+              className={styles.input}
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="Enter your password"
+              autoComplete="current-password"
+              disabled={loading}
+            />
 
-          {error && <p className={styles.feedbackError}>{error}</p>}
+            {error && <p className={styles.feedbackError}>{error}</p>}
 
-          <button className={styles.submitButton} type="submit" disabled={loading}>
-            {loading ? 'Signing in...' : 'Admin Login'}
-          </button>
+            <button className={styles.submitButton} type="submit" disabled={loading}>
+              {loading ? 'Signing in...' : 'Admin Login'}
+            </button>
 
-          <p className={styles.footerText}>
-            Need a new admin account?{' '}
-            <Link className={styles.linkText} to="/admin/register">
-              Register here
-            </Link>
-          </p>
-        </form>
-      </section>
+            <p className={styles.footerText}>
+              Need a new admin account?{' '}
+              <Link className={styles.linkText} to="/admin/register">
+                Register here
+              </Link>
+            </p>
+          </form>
+        </section>
+      </main>
+      <Footer />
     </div>
   )
 }

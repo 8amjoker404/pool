@@ -1,8 +1,8 @@
 .sidebar {
   width: 100%;
-  background: #f4f6fb;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #dce8e5;
+  border-radius: 20px;
   overflow: hidden;
 }
 
@@ -22,11 +22,11 @@
   font-size: 0.82rem;
   font-weight: 800;
   letter-spacing: 0.12em;
-  color: #0f172a;
+  color: #102b3a;
 }
 
 .sectionChevron {
-  color: rgba(15, 23, 42, 0.75);
+  color: #648078;
   font-size: 1.05rem;
 }
 
@@ -45,7 +45,7 @@
   border-radius: 8px;
   background: transparent;
   cursor: pointer;
-  color: #0f172a;
+  color: #102b3a;
 }
 
 .itemRowSelected {
@@ -57,17 +57,17 @@
   padding: 9px 10px;
   border: none;
   border-radius: 8px;
-  background: rgba(255, 139, 43, 0.12);
+  background: #eaf5f0;
   cursor: pointer;
-  color: #0f172a;
+  color: #102b3a;
 }
 
 .itemRow:hover {
-  background: rgba(29, 77, 213, 0.06);
+  background: #f3f8f6;
 }
 
 .itemRowSelected:hover {
-  background: rgba(255, 139, 43, 0.18);
+  background: #dff1e9;
 }
 
 .itemLeft {
@@ -85,15 +85,15 @@
   height: 30px;
   border-radius: 8px;
   background: #ffffff;
-  border: 1px solid rgba(148, 163, 184, 0.25);
-  color: rgba(15, 23, 42, 0.75);
+  border: 1px solid #e1ebe8;
+  color: #087b68;
   flex: 0 0 auto;
   font-size: 1rem;
 }
 
 .itemLabel {
   font-size: 0.95rem;
-  color: #0f172a;
+  color: #102b3a;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -107,7 +107,7 @@
 
 .divider {
   height: 1px;
-  background: rgba(148, 163, 184, 0.3);
+  background: #e5eeeb;
 }
 
 @media (min-width: 992px) and (max-width: 1199.98px) {

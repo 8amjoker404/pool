@@ -16,12 +16,12 @@
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: #2563eb;
+  color: #138a72;
 }
 
 .title {
   margin: 0;
-  color: #0f172a;
+  color: #102b3a;
   font-size: clamp(2rem, 3vw, 2.8rem);
 }
 
@@ -46,7 +46,7 @@
   flex-direction: column;
   gap: 12px;
   background:
-    radial-gradient(circle at top right, rgba(59, 130, 246, 0.12), transparent 34%),
+    radial-gradient(circle at top right, rgba(8, 123, 104, 0.12), transparent 34%),
     rgba(255, 255, 255, 0.96);
 }
 
@@ -59,8 +59,8 @@
   width: fit-content;
   padding: 8px 12px;
   border-radius: 999px;
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #e4f4ed;
+  color: #087b68;
   font-weight: 700;
 }
 
@@ -82,7 +82,7 @@
 .statCard strong {
   display: block;
   margin-top: 10px;
-  color: #0f172a;
+  color: #102b3a;
   font-size: 2.15rem;
 }
 
@@ -96,7 +96,7 @@
 
 .panelTitle {
   margin: 0;
-  color: #0f172a;
+  color: #102b3a;
 }
 
 .tableWrap {

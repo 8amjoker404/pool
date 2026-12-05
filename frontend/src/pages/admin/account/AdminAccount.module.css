@@ -12,7 +12,7 @@
 
 .eyebrow {
   margin: 0 0 8px;
-  color: #2563eb;
+  color: #138a72;
   font-size: 0.78rem;
   font-weight: 800;
   letter-spacing: 0.14em;
@@ -21,7 +21,7 @@
 
 .title {
   margin: 0;
-  color: #0f172a;
+  color: #102b3a;
   font-size: clamp(2rem, 3vw, 2.7rem);
 }
 
@@ -54,15 +54,15 @@
 }
 
 .userCard strong {
-  color: #0f172a;
+  color: #102b3a;
 }
 
 .userCard b {
   width: fit-content;
   padding: 7px 11px;
   border-radius: 999px;
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #e4f4ed;
+  color: #087b68;
 }
 
 .walletGrid,
@@ -79,8 +79,8 @@
 }
 
 .walletCardActive {
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+  border-color: #138a72;
+  box-shadow: 0 0 0 3px rgba(8, 123, 104, 0.14);
 }
 
 .walletCard span,
@@ -93,7 +93,7 @@
 }
 
 .walletCard span {
-  color: #2563eb;
+  color: #138a72;
   font-weight: 900;
 }
 
@@ -105,7 +105,7 @@
 .walletCard strong,
 .summaryCard strong {
   margin-top: 12px;
-  color: #0f172a;
+  color: #102b3a;
   font-size: 1.55rem;
 }
 
@@ -132,15 +132,15 @@
 
 .panelHeader h3 {
   margin: 0;
-  color: #0f172a;
+  color: #102b3a;
 }
 
 .filterButton {
   min-height: 40px;
   border: none;
   border-radius: 8px;
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #e4f4ed;
+  color: #087b68;
   cursor: pointer;
   font-weight: 800;
   padding: 0 14px;

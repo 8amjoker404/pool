@@ -1,9 +1,9 @@
 .panel {
   background: rgba(255, 255, 255, 0.94);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 24px;
+  border: 1px solid #dce8e5;
+  border-radius: 22px;
   overflow: hidden;
-  box-shadow: 0 20px 40px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 18px 42px rgba(9, 37, 31, 0.07);
 }
 
 .headerRow {
@@ -12,7 +12,7 @@
   justify-content: space-between;
   gap: 10px;
   padding: 18px 18px 16px;
-  border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+  border-bottom: 1px solid #e7efed;
   width: 100%;
   background: transparent;
   border-left: none;
@@ -27,12 +27,12 @@
   font-size: 0.84rem;
   font-weight: 800;
   letter-spacing: 0.14em;
-  color: #0f172a;
+  color: #102b3a;
 }
 
 .chevron {
   font-size: 1.05rem;
-  color: rgba(15, 23, 42, 0.75);
+  color: #648078;
 }
 
 .form {
@@ -49,9 +49,9 @@
   padding: 18px;
   border-radius: 20px;
   background:
-    radial-gradient(circle at top right, rgba(255, 139, 43, 0.18), transparent 34%),
-    linear-gradient(135deg, #0f172a 0%, #1d4dd5 100%);
-  color: #f8fafc;
+    radial-gradient(circle at top right, rgba(140, 227, 197, 0.26), transparent 38%),
+    linear-gradient(135deg, #09251f 0%, #087b68 100%);
+  color: #f8fbfa;
 }
 
 .eyebrow {
@@ -60,7 +60,7 @@
   font-weight: 800;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: #8bd5ff;
+  color: #a4f0d5;
 }
 
 .heroTitle {
@@ -81,8 +81,8 @@
   align-items: flex-start;
   padding: 14px 16px;
   border-radius: 18px;
-  background: #f8fbff;
-  border: 1px solid #dbe7fb;
+  background: #f7fbf9;
+  border: 1px solid #dcebe5;
 }
 
 .summaryCard strong {
@@ -92,13 +92,13 @@
   width: 28px;
   height: 28px;
   border-radius: 999px;
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #dff4eb;
+  color: #087b68;
   flex: 0 0 auto;
 }
 
 .summaryCard span {
-  color: #334155;
+  color: #536779;
   font-size: 0.9rem;
   line-height: 1.4;
 }
@@ -108,11 +108,11 @@
   min-height: 48px;
   border: none;
   border-radius: 999px;
-  background: linear-gradient(135deg, #1d4dd5, #2563eb);
+  background: linear-gradient(135deg, #087b68, #138a72);
   color: #ffffff;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 12px 24px rgba(8, 123, 104, 0.2);
 }
 
 .primaryButton:hover {
@@ -136,7 +136,7 @@
   margin: 0;
   font-size: 0.88rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #102b3a;
 }
 
 .optionsList {
@@ -148,8 +148,8 @@
   padding: 12px 14px;
   border-radius: 14px;
   background: #ffffff;
-  border: 1px solid rgba(148, 163, 184, 0.18);
-  color: #475569;
+  border: 1px solid #e1ebe8;
+  color: #536779;
   line-height: 1.4;
 }
 

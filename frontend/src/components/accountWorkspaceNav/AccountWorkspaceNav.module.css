@@ -12,9 +12,9 @@
   padding: 0 16px;
   border-radius: 999px;
   text-decoration: none;
-  color: #1e3a8a;
-  background: rgba(219, 234, 254, 0.75);
-  border: 1px solid rgba(96, 165, 250, 0.2);
+  color: #087b68;
+  background: rgba(164, 240, 213, 0.75);
+  border: 1px solid rgba(8, 123, 104, 0.2);
   font-weight: 700;
 }
 
@@ -24,17 +24,17 @@
   min-height: 42px;
   padding: 0 16px;
   border-radius: 999px;
-  color: #1e3a8a;
-  background: rgba(219, 234, 254, 0.75);
-  border: 1px solid rgba(96, 165, 250, 0.2);
+  color: #087b68;
+  background: rgba(164, 240, 213, 0.75);
+  border: 1px solid rgba(8, 123, 104, 0.2);
   font-weight: 700;
   font: inherit;
   cursor: pointer;
 }
 
 .linkActive {
-  background: linear-gradient(135deg, #1d4dd5, #2563eb);
+  background: linear-gradient(135deg, #087b68, #138a72);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.16);
+  box-shadow: 0 14px 28px rgba(8, 123, 104, 0.16);
 }

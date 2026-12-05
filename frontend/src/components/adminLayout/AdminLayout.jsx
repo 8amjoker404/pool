@@ -1,27 +1,107 @@
 import { useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
+  FiActivity,
+  FiArrowUpRight,
   FiChevronDown,
-  FiChevronUp,
   FiChevronLeft,
   FiChevronRight,
+  FiCreditCard,
+  FiExternalLink,
   FiGrid,
   FiHome,
   FiKey,
   FiLogOut,
   FiMenu,
-  FiCreditCard,
+  FiPlus,
+  FiUsers,
   FiX,
 } from 'react-icons/fi'
 import { clearSession, getStoredUser, isSuperAdminUser } from '../../api/session'
 import styles from './AdminLayout.module.css'
 
-function navClassName({ isActive }) {
-  return isActive ? `${styles.navLink} ${styles.navLinkActive}` : styles.navLink
+const poolLinks = [
+  { to: '/admin/pools/create', label: 'Create pool', icon: FiPlus },
+  { to: '/admin/pools', label: 'All pools', icon: FiGrid },
+  { to: '/admin/pools/submissions', label: 'Review submissions', icon: FiUsers },
+]
+
+function initials(name) {
+  return String(name || 'Admin')
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part.charAt(0).toUpperCase())
+    .join('')
 }
 
-function subNavClassName({ isActive }) {
-  return isActive ? `${styles.subNavLink} ${styles.subNavLinkActive}` : styles.subNavLink
+function NavItem({ to, label, icon: Icon, compact, onNavigate }) {
+  return (
+    <NavLink
+      aria-label={compact ? label : undefined}
+      className={({ isActive }) => `${styles.navLink} ${isActive ? styles.navLinkActive : ''}`}
+      onClick={onNavigate}
+      title={compact ? label : undefined}
+      to={to}
+    >
+      <Icon className={styles.navIcon} aria-hidden="true" />
+      {!compact && <span className={styles.navLabel}>{label}</span>}
+    </NavLink>
+  )
+}
+
+function Navigation({ compact = false, isSuperAdmin, pathname, onNavigate }) {
+  const [poolsExpanded, setPoolsExpanded] = useState(pathname.startsWith('/admin/pools'))
+  const poolsActive = pathname.startsWith('/admin/pools')
+
+  return (
+    <nav className={styles.nav} aria-label="Admin navigation">
+      <span className={styles.navCaption}>Workspace</span>
+      <NavItem compact={compact} icon={FiHome} label="Overview" onNavigate={onNavigate} to="/admin/dashboard" />
+      <NavItem compact={compact} icon={FiCreditCard} label="Wallet & fees" onNavigate={onNavigate} to="/admin/account" />
+
+      <div className={styles.navGroup}>
+        <button
+          aria-expanded={poolsExpanded}
+          aria-label={compact ? 'Toggle pool navigation' : undefined}
+          className={`${styles.navLink} ${poolsActive ? styles.navLinkActive : ''}`}
+          onClick={() => setPoolsExpanded((expanded) => !expanded)}
+          title={compact ? 'Pools' : undefined}
+          type="button"
+        >
+          <FiActivity className={styles.navIcon} aria-hidden="true" />
+          {!compact && <span className={styles.navLabel}>Pool operations</span>}
+          {!compact && <FiChevronDown className={`${styles.navChevron} ${poolsExpanded ? styles.navChevronOpen : ''}`} />}
+        </button>
+        {!compact && poolsExpanded && (
+          <div className={styles.subNav}>
+            {poolLinks.map(({ to, label, icon: Icon }) => (
+              <NavLink
+                className={({ isActive }) => `${styles.subNavLink} ${isActive ? styles.subNavLinkActive : ''}`}
+                key={to}
+                onClick={onNavigate}
+                to={to}
+              >
+                <Icon aria-hidden="true" />
+                <span>{label}</span>
+              </NavLink>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {isSuperAdmin && (
+        <NavItem compact={compact} icon={FiKey} label="Access keys" onNavigate={onNavigate} to="/admin/passkeys" />
+      )}
+
+      <span className={styles.navCaption}>Shortcuts</span>
+      <a className={styles.navLink} href="/" rel="noreferrer" target="_blank" title={compact ? 'Public site' : undefined}>
+        <FiExternalLink className={styles.navIcon} aria-hidden="true" />
+        {!compact && <span className={styles.navLabel}>Public site</span>}
+        {!compact && <FiArrowUpRight className={styles.externalIcon} aria-hidden="true" />}
+      </a>
+    </nav>
+  )
 }
 
 export default function AdminLayout() {
@@ -31,234 +111,118 @@ export default function AdminLayout() {
   const isSuperAdmin = isSuperAdminUser(user)
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false)
   const [isDesktopCollapsed, setIsDesktopCollapsed] = useState(false)
+  const activeTitle = location.pathname.includes('/submissions')
+    ? 'Review submissions'
+    : location.pathname.includes('/pools/create')
+      ? 'Create pool'
+      : location.pathname.includes('/pools')
+        ? 'All pools'
+        : location.pathname.includes('/passkeys')
+          ? 'Access keys'
+          : location.pathname.includes('/account')
+            ? 'Wallet & fees'
+            : 'Overview'
 
-  const navItems = [
-    { to: '/admin/dashboard', label: 'Dashboard', icon: FiHome },
-    { to: '/admin/account', label: 'Account', icon: FiCreditCard },
-    {
-      to: '/admin/pools/create',
-      label: 'Pools',
-      icon: FiGrid,
-      children: [
-        { to: '/admin/pools/create', label: 'Create pool' },
-        { to: '/admin/pools', label: 'List of pools' },
-        { to: '/admin/pools/submissions', label: 'User submissions' },
-      ],
-    },
-    ...(isSuperAdmin ? [{ to: '/admin/passkeys', label: 'Passkeys', icon: FiKey }] : []),
-    { to: '/', label: 'Public site', icon: FiChevronRight },
-  ]
+  const logOut = () => {
+    clearSession()
+    navigate('/admin/login')
+  }
 
-  const activeTitle =
-    navItems.find((item) =>
-      item.children
-        ? item.children.some((child) => location.pathname.startsWith(child.to))
-        : location.pathname.startsWith(item.to),
-    )?.label || 'Workspace'
-
-  const renderNav = (compact = false) => (
-    <nav className={styles.nav}>
-      {navItems.map((item) => {
-        const Icon = item.icon
-        const isSectionActive = item.children
-          ? item.children.some((child) => location.pathname.startsWith(child.to))
-          : location.pathname.startsWith(item.to)
-
-        if (item.children) {
-          return (
-            <div className={styles.navSection} key={item.label}>
-              <NavLink
-                aria-label={item.label}
-                className={({ isActive }) =>
-                  isActive || isSectionActive
-                    ? `${styles.navLink} ${styles.navLinkActive}`
-                    : styles.navLink
-                }
-                onClick={() => setIsMobileNavOpen(false)}
-                to={item.to}
-              >
-                <span className={styles.navIcon}>
-                  <Icon />
-                </span>
-                {!compact && <span className={styles.navLabel}>{item.label}</span>}
-                {!compact && (
-                  <span className={styles.navCaret}>
-                    {isSectionActive ? <FiChevronUp /> : <FiChevronDown />}
-                  </span>
-                )}
-              </NavLink>
-
-              {!compact && (
-                <div className={styles.subNav}>
-                  {item.children.map((child) => (
-                    <NavLink
-                      className={subNavClassName}
-                      key={child.to}
-                      onClick={() => setIsMobileNavOpen(false)}
-                      to={child.to}
-                    >
-                      <span className={styles.subNavDot} />
-                      <span>{child.label}</span>
-                    </NavLink>
-                  ))}
-                </div>
-              )}
-            </div>
-          )
-        }
-
-        return (
-          <NavLink
-            aria-label={item.label}
-            className={navClassName}
-            key={item.to}
-            onClick={() => setIsMobileNavOpen(false)}
-            to={item.to}
-          >
-            <span className={styles.navIcon}>
-              <Icon />
-            </span>
-            {!compact && <span className={styles.navLabel}>{item.label}</span>}
-          </NavLink>
-        )
-      })}
-    </nav>
-  )
+  const closeMobileNav = () => setIsMobileNavOpen(false)
 
   return (
-    <div className={`${styles.page} ${isDesktopCollapsed ? styles.pageCollapsed : ''}`}>
+    <div className={`${styles.app} ${isDesktopCollapsed ? styles.appCollapsed : ''}`}>
       <header className={styles.mobileTopbar}>
-        <button
-          aria-label="Open navigation"
-          className={styles.mobileMenuButton}
-          onClick={() => setIsMobileNavOpen(true)}
-          type="button"
-        >
+        <button aria-label="Open admin navigation" className={styles.mobileMenuButton} onClick={() => setIsMobileNavOpen(true)} type="button">
           <FiMenu />
         </button>
-
-        <div className={styles.mobileTopbarText}>
-          <span className={styles.mobileTopbarEyebrow}>WePool</span>
+        <div className={styles.mobileBrand}>
+          <span className={styles.brandMark}>W</span>
           <strong>{activeTitle}</strong>
         </div>
-
-        <button
-          className={styles.mobileLogoutButton}
-          type="button"
-          onClick={() => {
-            clearSession()
-            navigate('/admin/login')
-          }}
-        >
+        <button aria-label="Log out" className={styles.mobileLogoutButton} onClick={logOut} type="button">
           <FiLogOut />
         </button>
       </header>
 
       <aside className={styles.sidebar}>
-        <div className={styles.sidebarInner}>
-          <div className={styles.sidebarHeaderBlock}>
-            <div className={styles.sidebarTop}>
-              <div className={styles.brandBlock}>
-                <p className={styles.eyebrow}>WePool Admin</p>
-                {!isDesktopCollapsed && <h1 className={styles.brand}>Control Center</h1>}
-                {!isDesktopCollapsed && (
-                  <p className={styles.meta}>
-                    {user?.name || 'Admin'}
-                    {' · '}
-                    {(user?.role || 'admin').replace('_', ' ')}
-                  </p>
-                )}
-              </div>
-
-              <button
-                aria-label={isDesktopCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-                className={styles.collapseButton}
-                onClick={() => setIsDesktopCollapsed((current) => !current)}
-                type="button"
-              >
-                {isDesktopCollapsed ? <FiChevronRight /> : <FiChevronLeft />}
-              </button>
-            </div>
-          </div>
-
-          <div className={styles.sidebarNavArea}>{renderNav(isDesktopCollapsed)}</div>
+        <div className={styles.sidebarTop}>
+          <NavLink aria-label="WePool admin overview" className={styles.brand} to="/admin/dashboard">
+            <span className={styles.brandMark}>W</span>
+            {!isDesktopCollapsed && (
+              <span className={styles.brandCopy}>
+                <strong>WePool</strong>
+                <small>OPERATIONS</small>
+              </span>
+            )}
+          </NavLink>
+          <button
+            aria-label={isDesktopCollapsed ? 'Expand navigation' : 'Collapse navigation'}
+            className={styles.collapseButton}
+            onClick={() => setIsDesktopCollapsed((collapsed) => !collapsed)}
+            type="button"
+          >
+            {isDesktopCollapsed ? <FiChevronRight /> : <FiChevronLeft />}
+          </button>
         </div>
 
-        <button
-          className={styles.logoutButton}
-          type="button"
-          onClick={() => {
-            clearSession()
-            navigate('/admin/login')
-          }}
-        >
-          <span className={styles.navIcon}>
-            <FiLogOut />
-          </span>
-          {!isDesktopCollapsed && <span className={styles.navLabel}>Log out</span>}
-        </button>
+        <div className={styles.sidebarNav}>
+          <Navigation compact={isDesktopCollapsed} isSuperAdmin={isSuperAdmin} onNavigate={closeMobileNav} pathname={location.pathname} />
+        </div>
+
+        <div className={styles.sidebarFooter}>
+          <div className={styles.accountSummary}>
+            <span className={styles.avatar}>{initials(user?.name)}</span>
+            {!isDesktopCollapsed && (
+              <span className={styles.accountCopy}>
+                <strong>{user?.name || 'Admin'}</strong>
+                <small>{isSuperAdmin ? 'Super administrator' : 'Administrator'}</small>
+              </span>
+            )}
+          </div>
+          <button className={styles.logoutButton} onClick={logOut} title={isDesktopCollapsed ? 'Log out' : undefined} type="button">
+            <FiLogOut aria-hidden="true" />
+            {!isDesktopCollapsed && <span>Log out</span>}
+          </button>
+        </div>
       </aside>
 
-      {isMobileNavOpen && (
-        <div className={styles.mobileOverlay} onClick={() => setIsMobileNavOpen(false)}>
-          <aside className={styles.mobileDrawer} onClick={(event) => event.stopPropagation()}>
-            <div className={styles.mobileDrawerHeader}>
-              <div>
-                <p className={styles.eyebrow}>WePool Admin</p>
-                <h2 className={styles.mobileDrawerTitle}>Navigation</h2>
-              </div>
-              <button
-                aria-label="Close navigation"
-                className={styles.mobileCloseButton}
-                onClick={() => setIsMobileNavOpen(false)}
-                type="button"
-              >
-                <FiX />
-              </button>
-            </div>
-
-            <div className={styles.mobileDrawerBody}>
-              <div className={styles.mobileUserCard}>
-                <strong>{user?.name || 'Admin'}</strong>
-                <span>{(user?.role || 'admin').replace('_', ' ')}</span>
-              </div>
-
-              <div className={styles.mobileNavArea}>{renderNav(false)}</div>
-            </div>
-
-            <button
-              className={styles.mobilePrimaryAction}
-              type="button"
-              onClick={() => {
-                clearSession()
-                navigate('/admin/login')
-              }}
-            >
-              Log out
-            </button>
-          </aside>
-        </div>
-      )}
-
       <main className={styles.main}>
-        <div className={styles.contentShell}>
-          <div className={styles.desktopTopbar}>
-            <div>
-              <span className={styles.desktopTopbarEyebrow}>Workspace</span>
-              <h2 className={styles.desktopTopbarTitle}>{activeTitle}</h2>
-            </div>
-
-            <div className={styles.desktopTopbarMeta}>
-              <span>{user?.name || 'Admin'}</span>
-              <span className={styles.desktopRolePill}>
-                {(user?.role || 'admin').replace('_', ' ')}
-              </span>
-            </div>
+        <header className={styles.topbar}>
+          <div className={styles.breadcrumbs}>
+            <span>Admin</span><FiChevronRight aria-hidden="true" /><strong>{activeTitle}</strong>
           </div>
-
+          <div className={styles.topbarActions}>
+            <span className={styles.roleBadge}>{isSuperAdmin ? 'Super admin' : 'Admin'}</span>
+            <span className={styles.topbarAvatar}>{initials(user?.name)}</span>
+          </div>
+        </header>
+        <div className={styles.contentShell}>
           <Outlet />
         </div>
       </main>
+
+      {isMobileNavOpen && (
+        <div className={styles.mobileOverlay} onClick={closeMobileNav}>
+          <aside className={styles.mobileDrawer} onClick={(event) => event.stopPropagation()}>
+            <div className={styles.drawerHeader}>
+              <NavLink className={styles.brand} onClick={closeMobileNav} to="/admin/dashboard">
+                <span className={styles.brandMark}>W</span>
+                <span className={styles.brandCopy}><strong>WePool</strong><small>OPERATIONS</small></span>
+              </NavLink>
+              <button aria-label="Close navigation" className={styles.mobileCloseButton} onClick={closeMobileNav} type="button"><FiX /></button>
+            </div>
+            <Navigation isSuperAdmin={isSuperAdmin} onNavigate={closeMobileNav} pathname={location.pathname} />
+            <div className={styles.drawerFooter}>
+              <div className={styles.accountSummary}>
+                <span className={styles.avatar}>{initials(user?.name)}</span>
+                <span className={styles.accountCopy}><strong>{user?.name || 'Admin'}</strong><small>{user?.email || 'Admin account'}</small></span>
+              </div>
+              <button className={styles.logoutButton} onClick={logOut} type="button"><FiLogOut /><span>Log out</span></button>
+            </div>
+          </aside>
+        </div>
+      )}
     </div>
   )
 }

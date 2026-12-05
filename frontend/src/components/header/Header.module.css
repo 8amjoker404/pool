@@ -240,7 +240,7 @@
   width: 100%;
   border: none;
   background: transparent;
-  color: #0f172a;
+  color: #102b3a;
   font-size: 1rem;
   font-weight: 700;
   padding: 10px 0 10px 0;
@@ -257,12 +257,12 @@
   height: 36px;
   border-radius: 12px;
   background: #ffffff;
-  color: #0f172a;
+  color: #102b3a;
   font-size: 1.2rem;
 }
 
 .closeLabel {
-  color: #0f172a;
+  color: #102b3a;
 }
 
 .allPoolRow,
@@ -275,7 +275,7 @@
   justify-content: space-between;
   border: none;
   background: transparent;
-  color: #0f172a;
+  color: #102b3a;
   font-size: 1rem;
   cursor: pointer;
   padding: 18px 0;
@@ -330,7 +330,7 @@
   text-align: left;
   border: none;
   background: transparent;
-  color: #334155;
+  color: #536779;
   font-size: 0.95rem;
   padding: 10px 0 10px 14px;
   cursor: pointer;
@@ -369,12 +369,12 @@
 
 .menuLoginButton {
   background: #ffffff;
-  border: 1px solid #ff8b2b;
-  color: #ff8b2b;
+  border: 1px solid #138a72;
+  color: #138a72;
 }
 
 .menuSignUpButton {
-  background: #ff8b2b;
+  background: #138a72;
   border: none;
   color: #ffffff;
 }

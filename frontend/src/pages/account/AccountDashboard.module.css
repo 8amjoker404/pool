@@ -2,10 +2,10 @@
   min-height: 100vh;
   overflow-x: hidden;
   background:
-    radial-gradient(circle at top left, rgba(255, 139, 43, 0.16), transparent 28%),
-    radial-gradient(circle at top right, rgba(29, 77, 213, 0.1), transparent 30%),
-    linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-  color: #0f172a;
+    radial-gradient(circle at top left, rgba(140, 227, 197, 0.16), transparent 28%),
+    radial-gradient(circle at top right, rgba(8, 123, 104, 0.1), transparent 30%),
+    linear-gradient(180deg, #f8fbfa 0%, #f1f5f9 100%);
+  color: #102b3a;
 }
 
 .main {
@@ -23,9 +23,9 @@
   padding: 32px;
   border-radius: 30px;
   background:
-    radial-gradient(circle at top right, rgba(255, 139, 43, 0.22), transparent 32%),
-    linear-gradient(135deg, #0f172a 0%, #172554 54%, #1d4dd5 100%);
-  color: #f8fafc;
+    radial-gradient(circle at top right, rgba(140, 227, 197, 0.22), transparent 32%),
+    linear-gradient(135deg, #102b3a 0%, #0e4b40 54%, #087b68 100%);
+  color: #f8fbfa;
   margin-bottom: 24px;
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.18);
   min-width: 0;
@@ -37,7 +37,7 @@
   letter-spacing: 0.16em;
   font-size: 0.76rem;
   font-weight: 700;
-  color: #7dd3fc;
+  color: #8ce3c5;
 }
 
 .hero h1 {
@@ -111,7 +111,7 @@
 .avatarWrap {
   width: 106px;
   height: 106px;
-  border: 2px solid #e4efff;
+  border: 2px solid #dcebe5;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -173,7 +173,7 @@
 .changePictureButton {
   display: inline-block;
   margin-top: 4px;
-  color: #ff9800;
+  color: #138a72;
   font-size: 20px;
   font-weight: 800;
   text-decoration: none;
@@ -241,7 +241,7 @@
 .walletSwitchButton span {
   font-size: 13px;
   font-weight: 900;
-  color: #ff9800;
+  color: #138a72;
 }
 
 .walletSwitchButton strong {
@@ -251,8 +251,8 @@
 }
 
 .walletSwitchButtonActive {
-  border-color: #ff9800;
-  background: #fff8ec;
+  border-color: #138a72;
+  background: #eaf5f0;
 }
 
 .profileDivider {
@@ -291,7 +291,7 @@
 }
 
 .profileTabButtonActive {
-  color: #ff9800;
+  color: #138a72;
 }
 
 .profilePanel {
@@ -322,7 +322,7 @@
 }
 
 .historyFilterActive {
-  color: #ff9800;
+  color: #138a72;
 }
 
 .historyCard {
@@ -423,7 +423,7 @@
 .historyStatus {
   font-size: 20px;
   font-weight: 900;
-  color: #ff9800;
+  color: #138a72;
   margin: 0;
 }
 
@@ -499,21 +499,21 @@
   width: 132px;
   height: 20px;
   margin-top: 4px;
-  background: linear-gradient(90deg, #f0c07a 0%, #ffd99f 48%, #f0c07a 100%);
+  background: linear-gradient(90deg, #cce9dd 0%, #edf8f3 48%, #cce9dd 100%);
   background-size: 220% 100%;
 }
 
 .profileSkeletonEarning {
   width: 120px;
   height: 42px;
-  background: linear-gradient(90deg, #aec9ef 0%, #d7e8ff 48%, #aec9ef 100%);
+  background: linear-gradient(90deg, #cce9dd 0%, #edf8f3 48%, #cce9dd 100%);
   background-size: 220% 100%;
 }
 
 .profileSkeletonCaption {
   width: 230px;
   height: 20px;
-  background: linear-gradient(90deg, #aec9ef 0%, #d7e8ff 48%, #aec9ef 100%);
+  background: linear-gradient(90deg, #cce9dd 0%, #edf8f3 48%, #cce9dd 100%);
   background-size: 220% 100%;
 }
 
@@ -635,7 +635,7 @@
 
 .settingAction,
 .settingActionGreen {
-  color: #ff9800;
+  color: #138a72;
   font-size: 17px;
   font-weight: 900;
   white-space: nowrap;
@@ -647,7 +647,7 @@
 
 .walletLine {
   margin-top: 8px;
-  color: #2a64b7 !important;
+  color: #087b68 !important;
   font-size: 18px !important;
   font-weight: 800;
   overflow: hidden;
@@ -681,7 +681,7 @@
 .securityRow button {
   border: none;
   background: transparent;
-  color: #ff9800;
+  color: #138a72;
   font-size: 18px;
   font-weight: 900;
   cursor: pointer;
@@ -868,7 +868,7 @@
 .workspaceSkeletonButton {
   width: 100%;
   height: 48px;
-  background: linear-gradient(90deg, #f0c07a 0%, #ffd99f 48%, #f0c07a 100%);
+  background: linear-gradient(90deg, #cce9dd 0%, #edf8f3 48%, #cce9dd 100%);
   background-size: 220% 100%;
 }
 
@@ -909,7 +909,7 @@
 
 .field span {
   font-weight: 700;
-  color: #334155;
+  color: #536779;
   font-size: 0.92rem;
 }
 
@@ -922,8 +922,8 @@
   border: 1px solid #cbd5e1;
   padding: 13px 14px;
   font: inherit;
-  background: #f8fafc;
-  color: #0f172a;
+  background: #f8fbfa;
+  color: #102b3a;
 }
 
 .field textarea {
@@ -935,8 +935,8 @@
 .field textarea:focus,
 .optionRow input:focus {
   outline: none;
-  border-color: #60a5fa;
-  box-shadow: 0 0 0 4px rgba(96, 165, 250, 0.16);
+  border-color: #58b99b;
+  box-shadow: 0 0 0 4px rgba(8, 123, 104, 0.16);
 }
 
 .twoColumn,
@@ -956,13 +956,13 @@
 .feeCard {
   border-radius: 20px;
   padding: 18px;
-  background: linear-gradient(135deg, #eff6ff, #dbeafe);
-  color: #172554;
+  background: linear-gradient(135deg, #eff8f4, #e4f4ed);
+  color: #0e4b40;
   display: flex;
   flex-direction: column;
   justify-content: center;
   gap: 8px;
-  border: 1px solid rgba(96, 165, 250, 0.18);
+  border: 1px solid rgba(8, 123, 104, 0.18);
 }
 
 .walletGrid {
@@ -990,9 +990,9 @@
 }
 
 .walletCardActive {
-  border-color: #ff9800;
-  background: #fff8ec;
-  box-shadow: 0 0 0 3px rgba(255, 152, 0, 0.12);
+  border-color: #138a72;
+  background: #eaf5f0;
+  box-shadow: 0 0 0 3px rgba(8, 123, 104, 0.12);
 }
 
 .walletCard h3,
@@ -1048,15 +1048,15 @@
 }
 
 .primaryButton {
-  background: linear-gradient(135deg, #1d4dd5, #2563eb);
+  background: linear-gradient(135deg, #087b68, #138a72);
   color: #fff;
   font-weight: 700;
-  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 14px 28px rgba(8, 123, 104, 0.2);
 }
 
 .secondaryButton {
   background: #e2e8f0;
-  color: #0f172a;
+  color: #102b3a;
   font-weight: 700;
 }
 
@@ -1078,13 +1078,13 @@
 }
 
 .optionChip {
-  background: #eef4ff;
-  color: #1e3a8a;
+  background: #eff8f4;
+  color: #087b68;
 }
 
 .statusPill {
-  background: #dbeafe;
-  color: #1d4ed8;
+  background: #e4f4ed;
+  color: #087b68;
   font-weight: 700;
 }
 
